@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Collection - Khempura Chouraha, Udaipur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FAF8F5;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-gray-900 pb-24">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#7A1C24] to-[#5A1218] text-white shadow-md">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F3E5AB]">Shiv Collection</h1>
+                <p class="text-xs sm:text-sm text-gray-200">Khempura Chouraha, Udaipur</p>
+            </div>
+            <!-- Bag Button -->
+            <button onclick="toggleCart(true)" class="relative bg-white/15 hover:bg-white/25 border border-[#D4AF37]/50 text-[#F3E5AB] px-3.5 py-2 rounded-xl flex items-center gap-2 transition active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span class="text-sm font-semibold">Bag</span>
+                <span id="headerBagCount" class="bg-[#D4AF37] text-[#5A1218] text-xs font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 pt-5">
+        <!-- Category Filters -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" id="categoryFilters">
+            <!-- Category buttons injected by JS -->
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Product cards injected by JS -->
+        </div>
+    </main>
+
+    <!-- Sticky Bottom Bar (Visible when items are in bag) -->
+    <div id="bottomBar" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-3 z-20 hidden">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+            <div>
+                <p id="bottomBagSummary" class="text-xs text-gray-500 font-medium">0 items in bag</p>
+                <p id="bottomTotalPrice" class="text-lg font-extrabold text-gray-900">₹0</p>
+            </div>
+            <button onclick="toggleCart(true)" class="bg-[#7A1C24] hover:bg-[#5A1218] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition active:scale-95">
+                View Bag & Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Shopping Bag / Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <!-- Drawer Header -->
+            <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-[#FAF8F5]">
+                <div>
+                    <h2 class="text-lg font-extrabold text-gray-900">Your Shopping Bag</h2>
+                    <p class="text-xs text-gray-500">Shiv Collection, Udaipur</p>
+                </div>
+                <button onclick="toggleCart(false)" class="p-2 rounded-xl text-gray-500 hover:bg-gray-200 transition" aria-label="Close bag">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Cart items injected by JS -->
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-5 border-t border-gray-200 bg-gray-50 space-y-3">
+                <div class="flex items-center justify-between text-base font-bold text-gray-900">
+                    <span>Total Amount</span>
+                    <span id="cartTotalAmount" class="text-xl font-extrabold text-[#7A1C24]">₹0</span>
+                </div>
+                <button id="whatsappOrderBtn" onclick="sendWhatsAppOrder()" class="w-full bg-[#16A34A] hover:bg-[#15803D] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-95">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.313.328-.141.625.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
+                    </svg>
+                    Send Order on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
+        Added to bag!
+    </div>
+
+    <script>
+        // WhatsApp Phone Number (with country code 91, without + or spaces)
+        const SHOP_PHONE = "919950615757";
+
+        /*
+         * =====================================================================
+         * HOW TO ADD MORE PRODUCTS EASILY:
+         * Copy any { ... } block below, paste it after a comma, and change:
+         * - id: unique number (e.g., 3, 4, 5)
+         * - name: Product name (e.g., "Cotton Saree")
+         * - price: Price in Rupees (e.g., 450)
+         * - category: Category name (e.g., "Sarees", "Menswear", "Kids Wear")
+         * - description: Short description
+         * - iconType: "shirt" or "kids" (or "saree")
+         * =====================================================================
+         */
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Man Shirt",
+                price: 350,
+                category: "Menswear",
+                description: "Stylish & comfortable men's shirt",
+                iconType: "shirt"
+            },
+            {
+                id: 2,
+                name: "1 Year Kids Wear",
+                price: 250,
+                category: "Kids Wear",
+                description: "Soft & comfortable outfit for 1 year old baby",
+                iconType: "kids"
+            }
+        ];
+
+        let selectedCategory = "All";
+        let cart = {}; // Format: { productId: quantity }
+
+        // Generate clean inline SVG illustrations (no external image links that can break)
+        function getProductSVG(iconType) {
+            if (iconType === "shirt") {
+                return `
+                    <svg class="w-28 h-28" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M55 45 L80 35 L100 50 L120 35 L145 45 L175 75 L155 100 L140 88 L140 165 L60 165 L60 88 L45 100 L25 75 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M80 35 L100 62 L120 35" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="112" y="88" width="18" height="22" rx="2" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/>
+                        <circle cx="100" cy="76" r="2.5" fill="#F8FAFC"/>
+                        <circle cx="100" cy="96" r="2.5" fill="#F8FAFC"/>
+                        <circle cx="100" cy="116" r="2.5" fill="#F8FAFC"/>
+                        <circle cx="100" cy="136" r="2.5" fill="#F8FAFC"/>
+                    </svg>
+                `;
+            }
+            // Default / Kids Wear SVG
+            return `
+                <svg class="w-28 h-28" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M62 50 L82 40 L100 52 L118 40 L138 50 L162 74 L145 94 L132 84 L132 148 C132 156 122 162 112 162 L100 152 L88 162 C78 162 68 156 68 148 L68 84 L55 94 L38 74 Z" fill="#D97706" stroke="#78350F" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M82 40 Q100 58 118 40" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="100" cy="95" r="14" fill="#FEF3C7" stroke="#78350F" stroke-width="2.5"/>
+                    <path d="M94 95 L100 101 L107 92" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            `;
+        }
+
+        // Render Category Filter Pills
+        function renderCategories() {
+            const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+            const container = document.getElementById("categoryFilters");
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === selectedCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')"
+                        class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition ${
+                            isActive
+                            ? "bg-[#7A1C24] text-white shadow-sm"
+                            : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const container = document.getElementById("productGrid");
+            const filtered = selectedCategory === "All"
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === selectedCategory);
+
+            container.innerHTML = filtered.map(product => {
+                const qtyInCart = cart[product.id] || 0;
+                return `
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+                        <div class="bg-gradient-to-b from-gray-50 to-gray-100 py-6 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[#7A1C24] text-xs font-bold px-2.5 py-1 rounded-full border border-gray-200">
+                                ${product.category}
+                            </span>
+                            ${getProductSVG(product.iconType)}
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h3 class="text-lg font-bold text-gray-900">${product.name}</h3>
+                                    <span class="text-lg font-extrabold text-[#7A1C24] whitespace-nowrap">₹${product.price}</span>
+                                </div>
+                                <p class="text-sm text-gray-500 mb-4">${product.description}</p>
+                            </div>
+
+                            ${qtyInCart === 0 ? `
+                                <button onclick="updateCart(${product.id}, 1)" class="w-full bg-[#7A1C24] hover:bg-[#5A1218] text-white font-bold py-2.5 px-4 rounded-xl transition active:scale-95">
+                                    Add to Bag
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl p-1">
+                                    <button onclick="updateCart(${product.id}, -1)" class="w-10 h-9 flex items-center justify-center bg-white rounded-lg shadow-xs text-lg font-bold text-gray-800 active:scale-95" aria-label="Decrease quantity">−</button>
+                                    <span class="font-bold text-gray-900 text-sm">${qtyInCart} in Bag</span>
+                                    <button onclick="updateCart(${product.id}, 1)" class="w-10 h-9 flex items-center justify-center bg-[#7A1C24] text-white rounded-lg shadow-xs text-lg font-bold active:scale-95" aria-label="Increase quantity">+</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Update Cart Quantity
+        function updateCart(productId, delta) {
+            const currentQty = cart[productId] || 0;
+            const newQty = currentQty + delta;
+
+            if (newQty <= 0) {
+                delete cart[productId];
+            } else {
+                cart[productId] = newQty;
+                if (delta > 0 && currentQty === 0) {
+                    const product = PRODUCTS.find(p => p.id === productId);
+                    showToast(`${product.name} added to bag!`);
+                }
+            }
+
+            renderProducts();
+            renderCart();
+        }
+
+        // Render Cart Drawer & Bottom Bar
+        function renderCart() {
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            const cartItemsHtml = Object.entries(cart).map(([id, qty]) => {
+                const product = PRODUCTS.find(p => p.id === Number(id));
+                if (!product) return "";
+                const itemTotal = product.price * qty;
+                totalItems += qty;
+                totalPrice += itemTotal;
+
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-gray-900 text-sm">${product.name}</h4>
+                            <p class="text-xs text-gray-500">₹${product.price} × ${qty} = <span class="font-bold text-gray-900">₹${itemTotal}</span></p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-lg p-1">
+                            <button onclick="updateCart(${product.id}, -1)" class="w-7 h-7 flex items-center justify-center rounded-md hover:bg-gray-100 font-bold text-gray-700">−</button>
+                            <span class="text-sm font-bold w-5 text-center">${qty}</span>
+                            <button onclick="updateCart(${product.id}, 1)" class="w-7 h-7 flex items-center justify-center rounded-md bg-[#7A1C24] text-white font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Update Header Badge
+            document.getElementById("headerBagCount").textContent = totalItems;
+
+            // Update Bottom Bar
+            const bottomBar = document.getElementById("bottomBar");
+            if (totalItems > 0) {
+                bottomBar.classList.remove("hidden");
+                document.getElementById("bottomBagSummary").textContent = `${totalItems} ${totalItems === 1 ? "item" : "items"} in bag`;
+                document.getElementById("bottomTotalPrice").textContent = `₹${totalPrice}`;
+            } else {
+                bottomBar.classList.add("hidden");
+            }
+
+            // Update Cart Drawer
+            const cartContainer = document.getElementById("cartItemsContainer");
+            const whatsappBtn = document.getElementById("whatsappOrderBtn");
+
+            if (totalItems === 0) {
+                cartContainer.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <p class="text-base font-semibold text-gray-500">Your bag is empty</p>
+                        <p class="text-xs mt-1">Add items from the catalog to order on WhatsApp.</p>
+                    </div>
+                `;
+                whatsappBtn.disabled = true;
+            } else {
+                cartContainer.innerHTML = cartItemsHtml;
+                whatsappBtn.disabled = false;
+            }
+
+            document.getElementById("cartTotalAmount").textContent = `₹${totalPrice}`;
+        }
+
+        // Toggle Cart Drawer
+        function toggleCart(open) {
+            const drawer = document.getElementById("cartDrawer");
+            if (open) {
+                drawer.classList.remove("hidden");
+            } else {
+                drawer.classList.add("hidden");
+            }
+        }
+
+        // Send Order on WhatsApp
+        function sendWhatsAppOrder() {
+            const entries = Object.entries(cart);
+            if (entries.length === 0) return;
+
+            let total = 0;
+            let itemLines = entries.map(([id, qty]) => {
+                const product = PRODUCTS.find(p => p.id === Number(id));
+                const lineTotal = product.price * qty;
+                total += lineTotal;
+                return `• ${product.name} × ${qty} = ₹${lineTotal}`;
+            }).join("\n");
+
+            const message =
+                `Namaste Shiv Collection (Khempura Chouraha, Udaipur)!\n\n` +
+                `Mujhe yeh order karna hai:\n` +
+                `${itemLines}\n\n` +
+                `*Total Amount: ₹${total}*`;
+
+            const url = `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        // Show Toast
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+            setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0");
+            }, 1800);
+        }
+
+        // Initialize App
+        renderCategories();
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+</html>
