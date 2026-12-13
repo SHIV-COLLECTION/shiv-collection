@@ -918,4 +918,71 @@
         function renderCartModalItems() {
             const container = document.getElementById('cartItemsContainer');
             const totals = getCartTotals();
-    
+            function sendWhatsAppOrder() {
+            const name = document.getElementById('custName').value.trim();
+            const village = document.getElementById('custVillage').value.trim();
+
+            if (!name || !village) {
+                showToast("Kripya apna Naam aur Gaon/Area likhein!");
+                return;
+            }
+
+            if (cart.length === 0) {
+                showToast("Bag khali hai!");
+                return;
+            }
+
+            const totals = getCartTotals();
+            recordPastOrder(name, village, totals);
+
+            let msg = `*New Order - Shiv Collection (Khempura Choraha, Glass Factory, Udaipur)*\n\n`;
+            msg += `*Customer:* ${name}\n`;
+            msg += `*Gaon/Area:* ${village}\n\n`;
+            msg += `*Selected Items:*\n`;
+
+            cart.forEach((item, idx) => {
+                const rateText = typeof item.product.price === "number"
+                    ? `₹${item.product.price} x ${item.qty} = ₹${item.product.price * item.qty}`
+                    : `Qty: ${item.qty} (Rate on WhatsApp)`;
+                msg += `${idx + 1}. ${item.product.name} [Size: ${item.size}] - ${rateText}\n`;
+            });
+
+            msg += `\n*Estimated Total:* ${formatCartSummaryTotal(totals)}`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            toast.innerText = text;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        function init() {
+            renderFestivalBanner();
+            updateHeaderBadges();
+            renderCategories();
+            renderProducts();
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.toLowerCase().trim();
+                    renderProducts();
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
+
