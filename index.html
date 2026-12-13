@@ -146,7 +146,6 @@
 
     <!-- Product Photo Zoom Lightbox Modal -->
     <div id="imageZoomModal" class="fixed inset-0 z-50 hidden bg-black/90 flex flex-col justify-between p-4">
-        <!-- Top Bar -->
         <div class="flex items-center justify-between text-white max-w-3xl w-full mx-auto">
             <div>
                 <h3 id="zoomModalTitle" class="font-serif text-base sm:text-lg font-bold text-gold-light">Product Name</h3>
@@ -159,7 +158,6 @@
             </button>
         </div>
 
-        <!-- Center Zoomable Image -->
         <div class="flex-1 flex items-center justify-center overflow-auto my-3" onclick="if(event.target === this) closeZoomModal()">
             <img 
                 id="zoomModalImg" 
@@ -170,7 +168,6 @@
             >
         </div>
 
-        <!-- Bottom Controls -->
         <div class="max-w-3xl w-full mx-auto flex flex-col items-center gap-2">
             <p id="zoomModalDesc" class="text-xs text-gray-300 text-center max-w-md"></p>
             <div class="flex items-center gap-3 mt-1">
@@ -323,23 +320,20 @@
             return typeof price === "number" ? `₹${price}` : "Price on WhatsApp";
         }
 
-        function init() {
-            renderCategories();
-            renderProducts();
-
-            document.getElementById('searchInput').addEventListener('input', (e) => {
-                searchQuery = e.target.value.toLowerCase().trim();
-                renderProducts();
-            });
+        function encodeCategoryArg(cat) {
+            return encodeURIComponent(cat);
         }
 
         function renderCategories() {
             const container = document.getElementById('categoryContainer');
+            if (!container) return;
+
             container.innerHTML = categories.map(cat => {
                 const isActive = cat === activeCategory;
                 return `
                     <button 
-                        onclick="selectCategory('${cat}')"
+                        type="button"
+                        onclick="selectCategory(decodeURIComponent('${encodeCategoryArg(cat)}'))"
                         class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                             isActive 
                             ? 'bg-maroon text-gold-light shadow-sm' 
@@ -354,7 +348,10 @@
 
         function selectCategory(cat) {
             activeCategory = cat;
-            document.getElementById('sectionTitle').innerText = cat === "All" ? "All Collections" : cat;
+            const titleEl = document.getElementById('sectionTitle');
+            if (titleEl) {
+                titleEl.innerText = cat === "All" ? "All Collections" : cat;
+            }
             renderCategories();
             renderProducts();
         }
@@ -363,10 +360,12 @@
             const grid = document.getElementById('productGrid');
             const emptyState = document.getElementById('emptyState');
             const itemCount = document.getElementById('itemCount');
+            if (!grid || !emptyState || !itemCount) return;
 
             const filtered = products.filter(p => {
                 const matchesCat = activeCategory === "All" || p.category === activeCategory;
-                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || 
+                const matchesSearch = !searchQuery ||
+                                      p.name.toLowerCase().includes(searchQuery) || 
                                       p.desc.toLowerCase().includes(searchQuery) ||
                                       p.category.toLowerCase().includes(searchQuery);
                 return matchesCat && matchesSearch;
@@ -396,4 +395,4 @@
                                 <img 
                                     src="${p.img}" 
                                     alt="${p.name} - Shiv Collection Udaipur" 
-                                    class="w-full h-full object-cove
+                                    class="w-full h-full obje
