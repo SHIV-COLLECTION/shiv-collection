@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <!-- SEO Title & Meta Tags for Shiv Collection Udaipur -->
-    <title>Shiv Collection Udaipur | Latest Saree, Aesthetic Shirt, Baggy Pant & Penavani Store</title>
-    <meta name="description" content="Shiv Collection Udaipur - Mewar's trusted cloth & penavani shop. Shop latest sarees, designer sarees, aesthetic shirts, casual shirts, baggy pants, cargo pants, kurti, and men's & women's fashion near you in Udaipur.">
-    <meta name="keywords" content="Shiv Collection, Shiv Colection, Shiv Collection Udaipur, Udaipur cloth shop, Mewar trusted penavani shop, latest saree, designer saree, silk saree, wedding saree, saree near me, shirt, aesthetic shirt, casual shirt, formal shirt, pant, baggy pant, cargo pant, jeans, trousers, kurti, ethnic wear, men's wear Udaipur, women's wear Udaipur, clothing store near me">
+    <!-- SEO Title & Meta Tags for Shiv Collection Khempura Choraha, Glass Factory Udaipur -->
+    <title>Shiv Collection Udaipur | Khempura Choraha, Glass Factory | Saree, Shirt & Baggy Pant</title>
+    <meta name="description" content="Shiv Collection - Khempura Choraha, Glass Factory, Udaipur. Mewar's trusted cloth & penavani shop. Shop latest sarees, designer sarees, aesthetic shirts, casual shirts, baggy pants, cargo pants, kurti & fashion at Khempura Choraha, Glass Factory, Udaipur.">
+    <meta name="keywords" content="Shiv Collection, Shiv Colection, Shiv Collection Udaipur, Shiv Collection Khempura Choraha, Shiv Collection Glass Factory Udaipur, Khempura Choraha cloth shop, Glass Factory Udaipur cloth shop, Udaipur cloth shop, Mewar trusted penavani shop, latest saree, designer saree, silk saree, wedding saree, saree near me, shirt, aesthetic shirt, casual shirt, formal shirt, pant, baggy pant, cargo pant, jeans, trousers, kurti, ethnic wear, men's wear Udaipur, women's wear Udaipur, clothing store near me">
     <meta name="robots" content="index, follow">
 
     <!-- Shop Logo in Browser Tab & Google Search Icon -->
@@ -68,14 +68,14 @@
 </head>
 <body class="bg-cream text-gray-800 font-sans antialiased pb-28">
 
-    <!-- Sticky Header with Shop Logo -->
+    <!-- Sticky Header with Shop Logo & Full Address -->
     <header class="sticky top-0 z-30 bg-maroon text-white shadow-md">
         <div class="max-w-4xl mx-auto px-4 pt-3 pb-3">
             <div class="flex items-center justify-between mb-2.5">
                 <div class="flex items-center gap-3">
                     <img 
                         src="logo.png" 
-                        alt="Shiv Collection Udaipur Logo" 
+                        alt="Shiv Collection Khempura Choraha Glass Factory Udaipur Logo" 
                         class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-gold bg-white shadow-md shrink-0"
                         onerror="this.style.display='none'"
                     >
@@ -84,7 +84,7 @@
                             Shiv Collection
                         </h1>
                         <p class="text-[11px] sm:text-xs text-gray-200 tracking-wide">
-                            Mewar's Trusted Cloth & Penavani Store • Udaipur
+                            Khempura Choraha, Glass Factory, Udaipur
                         </p>
                     </div>
                 </div>
@@ -135,11 +135,14 @@
             <p class="text-gray-500 text-sm">Koi item nahi mila. Kuch aur search karein!</p>
         </div>
 
-        <!-- SEO Footer Section for Google Search Indexing -->
+        <!-- SEO Footer Section with Full Address for Google Search Indexing -->
         <footer class="mt-10 pt-5 border-t border-gray-200/80 text-center text-xs text-gray-500 space-y-1.5">
-            <p class="font-semibold text-maroon-dark">Shiv Collection — Udaipur Cloth & Penavani Showroom</p>
+            <p class="font-semibold text-maroon-dark">Shiv Collection — Khempura Choraha, Glass Factory, Udaipur</p>
+            <p class="text-gray-600 font-medium">
+                Address: Khempura Choraha, Glass Factory, Udaipur, Rajasthan
+            </p>
             <p>
-                Available Collections: Latest Sarees, Designer Sarees, Wedding Penavani, Men's Aesthetic Shirts, Casual & Formal Shirts, Baggy Pants, Cargo Pants, Trousers, Kurtis & Ethnic Wear in Udaipur, Rajasthan.
+                Available Collections: Latest Sarees, Designer Sarees, Wedding Penavani, Men's Aesthetic Shirts, Casual & Formal Shirts, Baggy Pants, Cargo Pants, Trousers, Kurtis & Ethnic Wear at Khempura Choraha, Glass Factory, Udaipur.
             </p>
         </footer>
     </main>
@@ -214,7 +217,7 @@
             <div class="bg-maroon text-white px-5 py-4 flex items-center justify-between">
                 <div>
                     <h3 class="font-serif text-lg font-bold text-gold-light">Order Summary</h3>
-                    <p class="text-xs text-gray-200">Shiv Collection • Udaipur</p>
+                    <p class="text-xs text-gray-200">Shiv Collection • Khempura Choraha, Glass Factory, Udaipur</p>
                 </div>
                 <button onclick="closeCartModal()" class="p-1.5 rounded-full hover:bg-maroon-dark text-gray-200">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -261,7 +264,7 @@
     </div>
 
     <script>
-        const WHATSAPP_NUMBER = "919950615757";
+            const WHATSAPP_NUMBER = "919950615757";
 
         const products = [
             {
@@ -320,10 +323,6 @@
             return typeof price === "number" ? `₹${price}` : "Price on WhatsApp";
         }
 
-        function encodeCategoryArg(cat) {
-            return encodeURIComponent(cat);
-        }
-
         function renderCategories() {
             const container = document.getElementById('categoryContainer');
             if (!container) return;
@@ -333,7 +332,7 @@
                 return `
                     <button 
                         type="button"
-                        onclick="selectCategory(decodeURIComponent('${encodeCategoryArg(cat)}'))"
+                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
                         class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                             isActive 
                             ? 'bg-maroon text-gold-light shadow-sm' 
@@ -394,5 +393,241 @@
                             <div class="relative aspect-square bg-gray-100 cursor-pointer group" onclick="openZoomModal(${p.id})">
                                 <img 
                                     src="${p.img}" 
-                                    alt="${p.name} - Shiv Collection Udaipur" 
-                                    class="w-full h-full obje
+                                    alt="${p.name} - Shiv Collection Khempura Choraha Glass Factory Udaipur" 
+                                    class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
+                                    onerror="this.src='https://placehold.co/400x400/7A1C24/FFFFFF?text=Shiv+Collection'"
+                                >
+                                <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm ${p.badgeColor}">
+                                    ${p.badge}
+                                </span>
+                                <span class="absolute bottom-2 right-2 bg-black/65 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">
+                                    🔍 Zoom
+                                </span>
+                            </div>
+                            <div class="p-2.5 sm:p-3">
+                                <h3 class="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 leading-snug mb-1">${p.name}</h3>
+                                <p class="text-[11px] text-gray-500 line-clamp-2 leading-tight mb-2">${p.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-2.5 pb-2.5 sm:px-3 sm:pb-3 pt-0 flex items-center justify-between gap-1.5">
+                            <span class="${priceClass}">${priceText}</span>
+                            ${qty === 0 ? `
+                                <button 
+                                    type="button"
+                                    onclick="addToCart(${p.id})"
+                                    class="shrink-0 bg-maroon hover:bg-maroon-dark text-white text-xs font-medium px-3 py-1.5 rounded-xl transition active:scale-95"
+                                >
+                                    Add +
+                                </button>
+                            ` : `
+                                <div class="shrink-0 flex items-center bg-maroon/10 rounded-xl border border-maroon/20">
+                                    <button type="button" onclick="updateQty(${p.id}, -1)" class="px-2 py-1 text-maroon font-bold text-xs">-</button>
+                                    <span class="px-1.5 text-xs font-bold text-maroon-dark">${qty}</span>
+                                    <button type="button" onclick="updateQty(${p.id}, 1)" class="px-2 py-1 text-maroon font-bold text-xs">+</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openZoomModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('imageZoomModal');
+            const img = document.getElementById('zoomModalImg');
+            img.src = product.img;
+            img.classList.remove('zoomed');
+
+            document.getElementById('zoomModalTitle').innerText = product.name;
+            document.getElementById('zoomModalPrice').innerText = formatPrice(product.price);
+            document.getElementById('zoomModalDesc').innerText = product.desc;
+
+            const addBtn = document.getElementById('zoomModalAddBtn');
+            addBtn.onclick = function() {
+                addToCart(product.id);
+                closeZoomModal();
+            };
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeZoomModal() {
+            document.getElementById('imageZoomModal').classList.add('hidden');
+            document.getElementById('zoomModalImg').classList.remove('zoomed');
+        }
+
+        function toggleImageZoom() {
+            document.getElementById('zoomModalImg').classList.toggle('zoomed');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.product.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ product, qty: 1 });
+            }
+            showToast(`Added "${product.name}"`);
+            updateCartUI();
+            renderProducts();
+        }
+
+        function updateQty(productId, change) {
+            const index = cart.findIndex(item => item.product.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+            renderProducts();
+            if (!document.getElementById('cartModal').classList.contains('hidden')) {
+                renderCartModalItems();
+                if (cart.length === 0) closeCartModal();
+            }
+        }
+
+        function getCartTotals() {
+            let totalQty = 0;
+            let pricedTotal = 0;
+            let hasUnpricedItems = false;
+
+            cart.forEach(item => {
+                totalQty += item.qty;
+                if (typeof item.product.price === "number") {
+                    pricedTotal += item.product.price * item.qty;
+                } else {
+                    hasUnpricedItems = true;
+                }
+            });
+
+            return { totalQty, pricedTotal, hasUnpricedItems };
+        }
+
+        function formatCartSummaryTotal({ pricedTotal, hasUnpricedItems }) {
+            if (hasUnpricedItems && pricedTotal > 0) {
+                return `₹${pricedTotal} + Rate on WhatsApp`;
+            }
+            if (hasUnpricedItems) {
+                return "Rate on WhatsApp";
+            }
+            return `₹${pricedTotal}`;
+        }
+
+        function updateCartUI() {
+            const totals = getCartTotals();
+            const bar = document.getElementById('floatingCartBar');
+            document.getElementById('cartTotalQty').innerText = totals.totalQty;
+            document.getElementById('cartTotalPrice').innerText = formatCartSummaryTotal(totals);
+
+            if (totals.totalQty > 0) {
+                bar.classList.remove('translate-y-28');
+            } else {
+                bar.classList.add('translate-y-28');
+            }
+        }
+
+        function openCartModal() {
+            renderCartModalItems();
+            document.getElementById('cartModal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+
+        function renderCartModalItems() {
+            const container = document.getElementById('cartItemsContainer');
+            const totals = getCartTotals();
+            document.getElementById('modalTotalPrice').innerText = formatCartSummaryTotal(totals);
+
+            container.innerHTML = cart.map(item => {
+                const linePrice = typeof item.product.price === "number"
+                    ? `₹${item.product.price * item.qty}`
+                    : "Price on WhatsApp";
+                return `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-gray-100">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${item.product.img}" alt="${item.product.name}" class="w-12 h-12 rounded-lg object-cover">
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-900">${item.product.name}</h4>
+                                <p class="text-xs text-maroon font-bold">${linePrice}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-gray-100 rounded-lg">
+                            <button type="button" onclick="updateQty(${item.product.id}, -1)" class="px-2.5 py-1 text-gray-700 font-bold text-xs">-</button>
+                            <span class="px-2 text-xs font-bold">${item.qty}</span>
+                            <button type="button" onclick="updateQty(${item.product.id}, 1)" class="px-2.5 py-1 text-gray-700 font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendWhatsAppOrder() {
+            const name = document.getElementById('custName').value.trim();
+            const village = document.getElementById('custVillage').value.trim();
+
+            if (!name || !village) {
+                showToast("Kripya apna Naam aur Gaon/Area likhein!");
+                return;
+            }
+
+            const totals = getCartTotals();
+            let msg = `*New Order - Shiv Collection (Khempura Choraha, Glass Factory, Udaipur)*\n\n`;
+            msg += `*Customer:* ${name}\n`;
+            msg += `*Gaon/Area:* ${village}\n\n`;
+            msg += `*Selected Items:*\n`;
+
+            cart.forEach((item, idx) => {
+                const rateText = typeof item.product.price === "number"
+                    ? `₹${item.product.price} x ${item.qty} = ₹${item.product.price * item.qty}`
+                    : `Qty: ${item.qty} (Rate on WhatsApp)`;
+                msg += `${idx + 1}. ${item.product.name} - ${rateText}\n`;
+            });
+
+            msg += `\n*Estimated Total:* ${formatCartSummaryTotal(totals)}`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            toast.innerText = text;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        function init() {
+            renderCategories();
+            renderProducts();
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.toLowerCase().trim();
+                    renderProducts();
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
+
+            
