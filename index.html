@@ -1,74 +1,10 @@
-        const products = [
-            {
-                id: 1,
-                name: "Classic Black Shirt",
-                category: "Daily Wear & Readymade",
-                price: 300,
-                badge: "₹300 Deal",
-                badgeColor: "bg-maroon text-gold-light",
-                fabric: "Cotton Blend • Regular Fit",
-                sizes: ["M", "L", "XL"],
-                desc: "Smart casual & party wear aesthetic black shirt. Comfortable fit.",
-                img: "black shirt.jpg"
-            },
-            {
-                id: 2,
-                name: "Textured White Shirt",
-                category: "Daily Wear & Readymade",
-                price: 300,
-                badge: "₹300 Deal",
-                badgeColor: "bg-emerald-700 text-white",
-                fabric: "Textured Weave • Comfort Fit",
-                sizes: ["M", "L", "XL"],
-                desc: "Stylish textured aesthetic white shirt for daily & festive wear.",
-                img: "white shirt.jpg"
-            },
-            {
-                id: 3,
-                name: "Chidiya Work Saree",
-                category: "Sarees",
-                price: null,
-                badge: "Exclusive",
-                badgeColor: "bg-amber-600 text-white",
-                fabric: "Traditional Work • With Blouse",
-                sizes: ["Free Size"],
-                desc: "Traditional chidiya work latest designer saree.",
-                img: "chidiya work.jpg"
-            },
-            {
-                id: 4,
-                name: "Daily Wear Readymade Top",
-                category: "Daily Wear & Readymade",
-                price: null,
-                badge: "New Arrival",
-                badgeColor: "bg-maroon text-gold-light",
-                fabric: "Soft Fabric • Comfort Fit",
-                sizes: ["M", "L", "XL"],
-                desc: "Comfortable daily wear readymade item at Shiv Collection.",
-                img: "item4.jpg"
-            },
-            {
-                id: 5,
-                name: "Striped Aesthetic Shirt",
-                category: "Daily Wear & Readymade",
-                price: 320,
-                badge: "₹320 Deal",
-                badgeColor: "bg-maroon text-gold-light",
-                fabric: "Striped Cotton Blend • Comfort Fit",
-                sizes: ["M", "L"],
-                desc: "Trendy striped aesthetic shirt in cream, blue & green shades. Available in M & L at Shiv Collection.",
-                img: "stripedshirt.jpg"
-            }
-        ];
-
-        const categories = ["All", "Sarees", "Daily Wear & Readymade"];
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta name="google-site-verification" content="T0wqTulGmWRvRJXtL_ocKFWfaBYg6b6UbP4WztFl-1Q" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    
+
     <!-- SEO Title & Meta Tags for Shiv Collection Khempura Choraha, Glass Factory Udaipur -->
     <title>Shiv Collection Udaipur | Khempura Choraha, Glass Factory | Saree, Shirt & Baggy Pant</title>
     <meta name="description" content="Shiv Collection - Khempura Choraha, Glass Factory, Udaipur. Mewar's trusted cloth & penavani shop. Shop latest sarees, designer sarees, aesthetic shirts, casual shirts, baggy pants, cargo pants, kurti & fashion at Khempura Choraha, Glass Factory, Udaipur.">
@@ -81,7 +17,7 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display for premium showroom feel -->
+    <!-- Google Fonts: Inter & Playfair Display for soft aesthetic boutique feel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -90,15 +26,16 @@
             theme: {
                 extend: {
                     colors: {
-                        cream: '#FDFBF7',
+                        cream: '#FAF7F2',
+                        linen: '#F3ECE2',
                         maroon: {
-                            DEFAULT: '#7A1C24',
-                            dark: '#5A1218',
-                            light: '#9B2C36'
+                            DEFAULT: '#6E2630',
+                            dark: '#4E1820',
+                            light: '#8C3844'
                         },
                         gold: {
-                            DEFAULT: '#D4AF37',
-                            light: '#F3E5AB'
+                            DEFAULT: '#C69C49',
+                            light: '#F5E8C7'
                         }
                     },
                     fontFamily: {
@@ -130,24 +67,24 @@
         }
     </style>
 </head>
-<body class="bg-cream text-gray-800 font-sans antialiased pb-28">
+<body class="bg-cream text-stone-800 font-sans antialiased pb-28">
 
-    <!-- Sticky Header with Full Shop Name, Address & Saved/Orders Quick Buttons -->
-    <header class="sticky top-0 z-30 bg-maroon text-white shadow-md">
+    <!-- Light Aesthetic Sticky Header with Bigger Logo, Full Shop Name & Address -->
+    <header class="sticky top-0 z-30 bg-linen/95 backdrop-blur-md text-stone-900 border-b border-stone-200/90 shadow-xs">
         <div class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-3 pb-3">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
                     <img 
                         src="logo.png" 
                         alt="Shiv Collection Khempura Choraha Glass Factory Udaipur Logo" 
-                        class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-gold bg-white shadow-md shrink-0"
+                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-gold bg-white shadow-sm shrink-0"
                         onerror="this.style.display='none'"
                     >
-                    <div>
-                        <h1 class="font-serif text-base sm:text-2xl font-bold tracking-wide text-gold-light leading-tight">
+                    <div class="min-w-0">
+                        <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-maroon-dark leading-tight truncate">
                             Shiv Collection
                         </h1>
-                        <p class="text-[10px] sm:text-xs text-gray-200 tracking-wide leading-snug">
+                        <p class="text-[11px] sm:text-xs text-stone-600 font-medium leading-snug">
                             Khempura Choraha, Glass Factory, Udaipur
                         </p>
                     </div>
@@ -158,40 +95,40 @@
                     <button 
                         type="button"
                         onclick="openAccountModal('saved')"
-                        class="bg-maroon-dark hover:bg-maroon-light border border-gold/40 text-gold-light text-[11px] sm:text-xs font-medium px-2 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95"
+                        class="bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-2xs transition active:scale-95"
                     >
                         <span>❤️</span>
                         <span>Saved</span>
-                        <span id="savedBadgeCount" class="bg-gold text-maroon-dark font-bold text-[10px] px-1.5 rounded-full">0</span>
+                        <span id="savedBadgeCount" class="bg-maroon text-gold-light font-bold text-[10px] px-1.5 rounded-full">0</span>
                     </button>
                     <button 
                         type="button"
                         onclick="openAccountModal('orders')"
-                        class="bg-maroon-dark hover:bg-maroon-light border border-gold/40 text-gold-light text-[11px] sm:text-xs font-medium px-2 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95"
+                        class="bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-2xs transition active:scale-95"
                     >
                         <span>🧾</span>
                         <span>Orders</span>
-                        <span id="ordersBadgeCount" class="bg-white/15 text-white font-bold text-[10px] px-1.5 rounded-full">0</span>
+                        <span id="ordersBadgeCount" class="bg-stone-200 text-stone-800 font-bold text-[10px] px-1.5 rounded-full">0</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Search Bar -->
+            <!-- Soft Search Bar -->
             <div class="relative">
                 <input 
                     type="text" 
                     id="searchInput" 
                     placeholder="Search sarees, penavani, aesthetic shirt, baggy pant..." 
-                    class="w-full bg-white text-gray-800 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold shadow-inner"
+                    class="w-full bg-white text-stone-800 placeholder:text-stone-400 text-sm rounded-xl border border-stone-200/90 pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold shadow-2xs"
                 >
-                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
             </div>
         </div>
 
         <!-- Category Filter Pills -->
-        <div class="bg-cream border-b border-gray-200/80">
+        <div class="bg-cream/95 border-t border-stone-200/70">
             <div id="categoryContainer" class="max-w-4xl mx-auto px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
                 <!-- Pills injected by JS -->
             </div>
@@ -200,18 +137,18 @@
 
     <!-- Main Content: Product Grid -->
     <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4">
-        <!-- Auto Hindu Festival Shubhkamnaye Banner (Shows 4 days before to 4 days after festival) -->
-        <section id="festivalBanner" class="hidden mb-4 rounded-2xl overflow-hidden shadow-md border border-gold/60 bg-gradient-to-r from-maroon-dark via-maroon to-maroon-light text-white p-3.5 sm:p-4">
+                  <!-- Auto Hindu Festival Shubhkamnaye Banner (Shows 4 days before to 4 days after festival) -->
+        <section id="festivalBanner" class="hidden mb-4 rounded-2xl overflow-hidden shadow-xs border border-gold/60 bg-linen text-stone-900 p-3.5 sm:p-4">
             <div class="flex items-start justify-between gap-3">
                 <div class="space-y-1">
-                    <div class="inline-flex items-center gap-1.5 bg-gold/20 border border-gold/50 text-gold-light text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                    <div class="inline-flex items-center gap-1.5 bg-white border border-gold/50 text-maroon-dark text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full">
                         <span id="festivalIcon">🪔</span>
                         <span id="festivalTag">Festive Shubhkamnaye</span>
                     </div>
-                    <h2 id="festivalHeading" class="font-serif text-base sm:text-xl font-bold text-gold-light leading-snug">
+                    <h2 id="festivalHeading" class="font-serif text-base sm:text-xl font-bold text-maroon-dark leading-snug">
                         शुभ पर्व की हार्दिक शुभकामनाएं!
                     </h2>
-                    <p id="festivalSubtext" class="text-xs sm:text-sm text-gray-100 leading-relaxed">
+                    <p id="festivalSubtext" class="text-xs sm:text-sm text-stone-700 leading-relaxed">
                         Shiv Collection • Khempura Choraha, Glass Factory, Udaipur
                     </p>
                 </div>
@@ -219,7 +156,7 @@
                     type="button" 
                     onclick="dismissFestivalBanner()" 
                     aria-label="Close festival banner"
-                    class="text-gray-200 hover:text-white bg-black/20 hover:bg-black/35 rounded-full p-1.5 text-xs shrink-0 transition"
+                    class="text-stone-600 hover:text-stone-900 bg-white/80 hover:bg-white border border-stone-200 rounded-full p-1.5 text-xs shrink-0 transition"
                 >
                     ✕
                 </button>
@@ -228,8 +165,8 @@
 
         <!-- Section Info -->
         <div class="flex items-center justify-between mb-3 px-1">
-            <h2 id="sectionTitle" class="text-sm font-semibold text-maroon-dark uppercase tracking-wider">All Collections</h2>
-            <span id="itemCount" class="text-xs text-gray-500 font-medium">0 items</span>
+            <h2 id="sectionTitle" class="text-xs sm:text-sm font-semibold text-maroon-dark uppercase tracking-wider">All Collections</h2>
+            <span id="itemCount" class="text-xs text-stone-500 font-medium">0 items</span>
         </div>
 
         <!-- Grid -->
@@ -238,127 +175,23 @@
         </div>
 
         <!-- Empty State -->
-        <div id="emptyState" class="hidden text-center py-12">
-            <p class="text-gray-500 text-sm">Koi item nahi mila. Kuch aur search karein!</p>
-        </div>
-
-        <!-- SEO Footer Section with Full Address for Google Search Indexing -->
-        <footer class="mt-10 pt-5 border-t border-gray-200/80 text-center text-xs text-gray-500 space-y-1.5">
-            <p class="font-semibold text-maroon-dark">Shiv Collection — Khempura Choraha, Glass Factory, Udaipur</p>
-            <p class="text-gray-600 font-medium">
-                Address: Khempura Choraha, Glass Factory, Udaipur, Rajasthan
-            </p>
-            <p>
-                Available Collections: Latest Sarees, Designer Sarees, Wedding Penavani, Men's Aesthetic Shirts, Casual & Formal Shirts, Baggy Pants, Cargo Pants, Trousers, Kurtis & Ethnic Wear at Khempura Choraha, Glass Factory, Udaipur.
-            </p>
-        </footer>
-    </main>
-
-    <!-- Flipkart-Style Product Detail & Zoom Modal with Size Selector & Wishlist -->
-    <div id="imageZoomModal" class="fixed inset-0 z-50 hidden bg-black/90 flex flex-col justify-between p-4 overflow-y-auto">
-        <div class="flex items-center justify-between text-white max-w-3xl w-full mx-auto">
-            <div>
-                <h3 id="zoomModalTitle" class="font-serif text-base sm:text-lg font-bold text-gold-light">Product Name</h3>
-                <p id="zoomModalPrice" class="text-xs text-gray-300">₹300</p>
-            </div>
-            <div class="flex items-center gap-2">
-                <button id="zoomModalSaveBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white rounded-full px-3 py-1.5 text-xs font-medium transition">
-                    🤍 Save
-                </button>
-                <button id="zoomModalShareBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white rounded-full px-3 py-1.5 text-xs font-medium transition">
-                    🔗 Share
-                </button>
-                <button type="button" onclick="closeZoomModal()" class="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <div class="flex-1 flex items-center justify-center overflow-auto my-3 min-h-[220px]" onclick="if(event.target === this) closeZoomModal()">
-            <img 
-                id="zoomModalImg" 
-                src="" 
-                alt="Product Detail View" 
-                onclick="toggleImageZoom()"
-                class="max-h-[48vh] max-w-[90vw] rounded-xl object-contain shadow-2xl"
-            >
-        </div>
-
-        <div class="max-w-3xl w-full mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 text-white space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gold-light">
-                <span id="zoomModalFabric">Fabric: Premium Quality</span>
-                <span>Khempura Choraha, Glass Factory, Udaipur</span>
-            </div>
-            <p id="zoomModalDesc" class="text-xs text-gray-200 leading-relaxed"></p>
-
-            <!-- Size Selector -->
-            <div>
-                <p class="text-[11px] text-gray-300 mb-1.5 font-medium">Select Size:</p>
-                <div id="sizeSelectorContainer" class="flex flex-wrap gap-2">
-                    <!-- Size pills injected by JS -->
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2.5 pt-1">
-                <button type="button" onclick="toggleImageZoom()" class="bg-white text-gray-900 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow">
-                    🔍 Zoom
-                </button>
-                <button id="zoomModalAddBtn" type="button" class="flex-1 bg-gold hover:bg-yellow-500 text-maroon-dark font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow">
-                    Add to Bag +
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Saved Items & Past Orders Modal -->
-    <div id="accountModal" class="fixed inset-0 z-50 hidden">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs" onclick="closeAccountModal()"></div>
-        <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:bottom-auto w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[85vh] flex flex-col overflow-hidden">
-            <div class="bg-maroon text-white px-5 py-4 flex items-center justify-between">
-                <div>
-                    <h3 id="accountModalTitle" class="font-serif text-lg font-bold text-gold-light">Saved Items</h3>
-                    <p class="text-xs text-gray-200">Shiv Collection • Khempura Choraha, Glass Factory, Udaipur</p>
-                </div>
-                <button type="button" onclick="closeAccountModal()" class="p-1.5 rounded-full hover:bg-maroon-dark text-gray-200">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="flex border-b border-gray-200 bg-white">
-                <button id="tabSavedBtn" type="button" onclick="switchAccountTab('saved')" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon">
-                    ❤️ Saved (<span id="tabSavedCount">0</span>)
-                </button>
-                <button id="tabOrdersBtn" type="button" onclick="switchAccountTab('orders')" class="flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500">
-                    🧾 Past Orders (<span id="tabOrdersCount">0</span>)
-                </button>
-            </div>
-
-            <div id="accountModalBody" class="p-4 overflow-y-auto space-y-3 flex-1">
-                <!-- Content injected by JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Floating Bottom Cart Bar -->
+        <div id="emptyState" class="hidden text-center py-
+              <!-- Floating Bottom Cart Bar (Light Aesthetic Style) -->
     <div id="floatingCartBar" class="fixed bottom-3 left-3 right-3 z-40 max-w-4xl mx-auto transition-transform duration-300 translate-y-28">
-        <div class="bg-maroon-dark text-white rounded-2xl shadow-2xl border border-gold/30 p-3 flex items-center justify-between">
+        <div class="bg-white/95 backdrop-blur-md text-stone-900 rounded-2xl shadow-xl border border-gold/50 p-3 flex items-center justify-between">
             <div class="flex items-center gap-3 pl-1">
-                <div class="bg-gold text-maroon-dark font-bold w-9 h-9 rounded-xl flex items-center justify-center text-sm shadow">
+                <div class="bg-maroon text-gold-light font-bold w-9 h-9 rounded-xl flex items-center justify-center text-sm shadow-2xs">
                     <span id="cartTotalQty">0</span>
                 </div>
                 <div>
-                    <p class="text-xs text-gray-300">Estimated Total</p>
-                    <p class="text-base font-bold text-white"><span id="cartTotalPrice">₹0</span></p>
+                    <p class="text-[11px] text-stone-500">Estimated Total</p>
+                    <p class="text-base font-bold text-maroon-dark"><span id="cartTotalPrice">₹0</span></p>
                 </div>
             </div>
             <button 
                 type="button"
                 onclick="openCartModal()" 
-                class="bg-gold hover:bg-yellow-500 text-maroon-dark font-bold text-sm px-5 py-2.5 rounded-xl shadow transition active:scale-95 flex items-center gap-1.5"
+                class="bg-maroon hover:bg-maroon-dark text-gold-light font-bold text-sm px-5 py-2.5 rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1.5"
             >
                 View Bag
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -370,45 +203,46 @@
 
     <!-- Order Summary Modal / Drawer -->
     <div id="cartModal" class="fixed inset-0 z-50 hidden">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs" onclick="closeCartModal()"></div>
+        <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs" onclick="closeCartModal()"></div>
         
-        <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:bottom-auto w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:bottom-auto w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 max-h-[90vh] flex flex-col overflow-hidden">
             
-            <div class="bg-maroon text-white px-5 py-4 flex items-center justify-between">
+            <div class="bg-linen text-stone-900 border-b border-stone-200 px-5 py-4 flex items-center justify-between">
                 <div>
-                    <h3 class="font-serif text-lg font-bold text-gold-light">Order Summary</h3>
-                    <p class="text-xs text-gray-200">Shiv Collection • Khempura Choraha, Glass Factory, Udaipur</p>
+                    <h3 class="font-serif text-lg font-bold text-maroon-dark">Order Summary</h3>
+                    <p class="text-xs text-stone-600">Shiv Collection • Khempura Choraha, Glass Factory, Udaipur</p>
                 </div>
-                <button type="button" onclick="closeCartModal()" class="p-1.5 rounded-full hover:bg-maroon-dark text-gray-200">
+                <button type="button" onclick="closeCartModal()" class="p-1.5 rounded-full hover:bg-white text-stone-600">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
-            <div id="cartItemsContainer" class="p-4 overflow-y-auto space-y-3 flex-1 max-h-60 sm:max-h-72"></div>
+            <div id="cartItemsContainer" class="p-4 overflow-y-auto space-y-3
+                                </div>
 
-            <div class="p-4 bg-white border-t border-gray-200 space-y-3">
-                <div class="flex justify-between items-center text-sm font-semibold text-gray-800 pb-1 border-b border-dashed border-gray-200">
+            <div class="p-4 bg-white border-t border-stone-200 space-y-3">
+                <div class="flex justify-between items-center text-sm font-semibold text-stone-800 pb-1 border-b border-dashed border-stone-200">
                     <span>Total Estimated Amount</span>
-                    <span class="text-base text-maroon font-bold"><span id="modalTotalPrice">₹0</span></span>
+                    <span class="text-base text-maroon-dark font-bold"><span id="modalTotalPrice">₹0</span></span>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] font-medium text-gray-600 mb-1">Aapka Naam *</label>
-                        <input type="text" id="custName" placeholder="e.g. Ramesh Ji" class="w-full text-sm border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-maroon">
+                        <label class="block text-[11px] font-medium text-stone-600 mb-1">Aapka Naam *</label>
+                        <input type="text" id="custName" placeholder="e.g. Ramesh Ji" class="w-full text-sm bg-cream/60 border border-stone-300 rounded-xl px-3 py-2 focus:outline-none focus:border-maroon">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-medium text-gray-600 mb-1">Gaon / Area *</label>
-                        <input type="text" id="custVillage" placeholder="e.g. Vallabhnagar" class="w-full text-sm border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-maroon">
+                        <label class="block text-[11px] font-medium text-stone-600 mb-1">Gaon / Area *</label>
+                        <input type="text" id="custVillage" placeholder="e.g. Vallabhnagar" class="w-full text-sm bg-cream/60 border border-stone-300 rounded-xl px-3 py-2 focus:outline-none focus:border-maroon">
                     </div>
                 </div>
 
                 <button 
                     type="button"
                     onclick="sendWhatsAppOrder()" 
-                    class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition active:scale-98"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-98"
                 >
                     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                         <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.313.328-.141.625.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
@@ -420,10 +254,9 @@
     </div>
 
     <!-- Custom Toast Notification -->
-    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
         Added to bag!
     </div>
-
     <script>
         const WHATSAPP_NUMBER = "919950615757";
         const SAVED_KEY = "shiv_collection_saved_v1";
@@ -455,8 +288,7 @@
             { key: "dhanteras_2027", date: "2027-10-27", priority: 3, icon: "🪙", tag: "धनतेरस विशेष", heading: "धनतेरस की हार्दिक शुभकामनाएं!", subtext: "शुभ अवसर पर नए कलेक्शन के लिए पधारें — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "diwali_2027", date: "2027-10-29", priority: 5, icon: "🪔", tag: "दीपावली विशेष", heading: "शुभ दीपावली की हार्दिक शुभकामनाएं!", subtext: "दीपावली के पावन पर्व की हार्दिक बधाई • शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" }
         ];
-
-        const products = [
+                    const products = [
             {
                 id: 1,
                 name: "Classic Black Shirt",
@@ -487,7 +319,7 @@
                 category: "Sarees",
                 price: null,
                 badge: "Exclusive",
-                badgeColor: "bg-amber-600 text-white",
+                badgeColor: "bg-amber-700 text-white",
                 fabric: "Traditional Work • With Blouse",
                 sizes: ["Free Size"],
                 desc: "Traditional chidiya work latest designer saree.",
@@ -495,21 +327,56 @@
             },
             {
                 id: 4,
-                name: "Shekhavati Saree",
+                name: "Daily Wear Readymade Top",
+                category: "Daily Wear & Readymade",
+                price: null,
+                badge: "New Arrival",
+                badgeColor: "bg-stone-800 text-gold-light",
+                fabric: "Soft Fabric • Comfort Fit",
+                sizes: ["M", "L", "XL"],
+                desc: "Comfortable daily wear readymade item at Shiv Collection.",
+                img: "item4.jpg"
+            },
+            {
+                id: 5,
+                name: "Striped Aesthetic Shirt",
+                category: "Daily Wear & Readymade",
+                price: 320,
+                badge: "₹320 Deal",
+                badgeColor: "bg-maroon text-gold-light",
+                fabric: "Striped Cotton Blend • Comfort Fit",
+                sizes: ["M", "L"],
+                desc: "Trendy striped aesthetic shirt in cream, blue & green shades. Available in M & L at Shiv Collection.",
+                img: "stripedshirt.jpg"
+            },
+            {
+                id: 6,
+                name: "Geometric Aesthetic Shirt",
+                category: "Daily Wear & Readymade",
+                price: null,
+                badge: "Aesthetic Edit",
+                badgeColor: "bg-stone-800 text-gold-light",
+                fabric: "Textured Patterned Cotton • Comfort Fit",
+                sizes: ["M", "L", "XL"],
+                desc: "Aesthetic patterned shirt in dusty rose, sky blue & mint green shades at Shiv Collection.",
+                img: "aestheticshirt2.jpg"
+            },
+            {
+                id: 7,
+                name: "Five Star Floral Saree",
                 category: "Sarees",
                 price: null,
-                badge: "Mewar Special",
+                badge: "New Saree",
                 badgeColor: "bg-maroon text-gold-light",
-                fabric: "Rajasthani Ethnic • Festive Wear",
+                fabric: "Floral Printed Saree • With Blouse",
                 sizes: ["Free Size"],
-                desc: "Rich Rajasthani Shekhavati style wedding & festive saree.",
-                img: "shekhavati.jpg"
+                desc: "Elegant Five Star floral print saree with contrast border in multiple shades at Shiv Collection.",
+                img: "fivestarsaree.jpg"
             }
         ];
 
         const categories = ["All", "Sarees", "Daily Wear & Readymade"];
-
-        let activeCategory = "All";
+                    let activeCategory = "All";
         let searchQuery = "";
         let cart = [];
         let savedIds = loadFromStorage(SAVED_KEY, []);
@@ -675,8 +542,8 @@
                         onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
                         class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                             isActive 
-                            ? 'bg-maroon text-gold-light shadow-sm' 
-                            : 'bg-white text-gray-700 border border-gray-200 hover:border-maroon/40'
+                            ? 'bg-maroon text-gold-light shadow-2xs' 
+                            : 'bg-white text-stone-700 border border-stone-200/90 hover:border-maroon/40'
                         }"
                     >
                         ${cat}
@@ -726,38 +593,38 @@
                 const priceText = formatPrice(p.price);
                 const saved = isSaved(p.id);
                 const priceClass = typeof p.price === "number"
-                    ? "text-sm sm:text-base font-bold text-maroon"
-                    : "text-[11px] sm:text-xs font-semibold text-maroon-dark bg-amber-100 px-2 py-1 rounded-lg";
+                    ? "text-sm sm:text-base font-bold text-maroon-dark"
+                    : "text-[11px] sm:text-xs font-semibold text-maroon-dark bg-linen border border-gold/40 px-2 py-1 rounded-lg";
 
                 return `
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between transition hover:shadow-md">
+                    <div class="bg-white rounded-2xl shadow-2xs border border-stone-200/80 overflow-hidden flex flex-col justify-between transition hover:shadow-md">
                         <div>
-                            <div class="relative aspect-square bg-gray-100 cursor-pointer group" onclick="openZoomModal(${p.id})">
+                            <div class="relative aspect-square bg-linen cursor-pointer group" onclick="openZoomModal(${p.id})">
                                 <img 
                                     src="${p.img}" 
                                     alt="${p.name} - Shiv Collection Khempura Choraha Glass Factory Udaipur" 
                                     class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                                    onerror="this.src='https://placehold.co/400x400/7A1C24/FFFFFF?text=Shiv+Collection'"
+                                    onerror="this.src='https://placehold.co/400x400/FAF7F2/4E1820?text=Shiv+Collection'"
                                 >
-                                <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm ${p.badgeColor}">
+                                <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-2xs ${p.badgeColor}">
                                     ${p.badge}
                                 </span>
                                 <button 
                                     type="button"
                                     onclick="toggleSaveProduct(${p.id}, event)"
                                     aria-label="Save item"
-                                    class="absolute top-2 right-2 bg-white/90 hover:bg-white text-sm w-7 h-7 rounded-full flex items-center justify-center shadow"
+                                    class="absolute top-2 right-2 bg-white/90 hover:bg-white text-sm w-7 h-7 rounded-full flex items-center justify-center shadow-2xs"
                                 >
                                     ${saved ? '❤️' : '🤍'}
                                 </button>
-                                <span class="absolute bottom-2 right-2 bg-black/65 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">
+                                <span class="absolute bottom-2 right-2 bg-stone-900/70 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">
                                     🔍 Details
                                 </span>
                             </div>
                             <div class="p-2.5 sm:p-3">
-                                <h3 class="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 leading-snug mb-1">${p.name}</h3>
-                                <p class="text-[11px] text-gray-500 line-clamp-2 leading-tight mb-1.5">${p.desc}</p>
-                                <p class="text-[10px] text-gray-400 font-medium">Size: ${(p.sizes || ["Free Size"]).join(", ")}</p>
+                                <h3 class="text-xs sm:text-sm font-semibold text-stone-900 line-clamp-2 leading-snug mb-1">${p.name}</h3>
+                                <p class="text-[11px] text-stone-500 line-clamp-2 leading-tight mb-1.5">${p.desc}</p>
+                                <p class="text-[10px] text-stone-400 font-medium">Size: ${(p.sizes || ["Free Size"]).join(", ")}</p>
                             </div>
                         </div>
 
@@ -767,7 +634,7 @@
                                 <button 
                                     type="button"
                                     onclick="addToCart(${p.id}, '${defaultSize}')"
-                                    class="shrink-0 bg-maroon hover:bg-maroon-dark text-white text-xs font-medium px-3 py-1.5 rounded-xl transition active:scale-95"
+                                    class="shrink-0 bg-maroon hover:bg-maroon-dark text-gold-light text-xs font-medium px-3 py-1.5 rounded-xl transition active:scale-95"
                                 >
                                     Add +
                                 </button>
@@ -775,14 +642,17 @@
                                 <button 
                                     type="button"
                                     onclick="openZoomModal(${p.id})"
-                                    class="shrink-0 bg-maroon/10 text-maroon-dark border border-maroon/20 text-xs font-bold px-2.5 py-1.5 rounded-xl"
+                                    class="shrink-0 bg-linen text-maroon-dark border border-gold/50 text-xs font-bold px-2.5 py-1.5 rounded-xl"
                                 >
                                     In Bag (${qty})
                                 </button>
                             `}
                         </div>
                     </div>
-             function syncDetailModalButtons(product) {
+                `;
+            }).join('');
+            }
+                        function syncDetailModalButtons(product) {
             const saveBtn = document.getElementById('zoomModalSaveBtn');
             if (saveBtn) {
                 saveBtn.innerText = isSaved(product.id) ? "❤️ Saved" : "🤍 Save";
@@ -805,8 +675,8 @@
                         onclick="selectDetailSize(${product.id}, '${sz}')"
                         class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
                             selected 
-                            ? 'bg-gold text-maroon-dark border-gold shadow' 
-                            : 'bg-white/10 text-white border-white/25 hover:bg-white/20'
+                            ? 'bg-maroon text-gold-light border-maroon shadow-2xs' 
+                            : 'bg-white text-stone-700 border-stone-300 hover:bg-linen'
                         }"
                     >
                         ${sz}
@@ -947,8 +817,17 @@
         function updateCartUI() {
             const totals = getCartTotals();
             const bar = document.getElementById('floatingCartBar');
-            document.getElementById('cartTotalQty').innerText =
-                function openCartModal() {
+            document.getElementById('cartTotalQty').innerText = totals.totalQty;
+            document.getElementById('cartTotalPrice').innerText = formatCartSummaryTotal(totals);
+
+            if (totals.totalQty > 0) {
+                bar.classList.remove('translate-y-28');
+            } else {
+                bar.classList.add('translate-y-28');
+            }
+        }
+
+        function openCartModal() {
             renderCartModalItems();
             document.getElementById('cartModal').classList.remove('hidden');
         }
@@ -967,19 +846,19 @@
                     ? `₹${item.product.price * item.qty}`
                     : "Price on WhatsApp";
                 return `
-                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-gray-100">
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-stone-200/80">
                         <div class="flex items-center gap-2.5">
                             <img src="${item.product.img}" alt="${item.product.name}" class="w-12 h-12 rounded-lg object-cover">
                             <div>
-                                <h4 class="text-xs font-semibold text-gray-900">${item.product.name}</h4>
-                                <p class="text-[11px] text-gray-500">Size: <span class="font-semibold text-gray-700">${item.size}</span></p>
-                                <p class="text-xs text-maroon font-bold">${linePrice}</p>
+                                <h4 class="text-xs font-semibold text-stone-900">${item.product.name}</h4>
+                                <p class="text-[11px] text-stone-500">Size: <span class="font-semibold text-stone-700">${item.size}</span></p>
+                                <p class="text-xs text-maroon-dark font-bold">${linePrice}</p>
                             </div>
                         </div>
-                        <div class="flex items-center bg-gray-100 rounded-lg">
-                            <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-gray-700 font-bold text-xs">-</button>
-                            <span class="px-2 text-xs font-bold">${item.qty}</span>
-                            <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-gray-700 font-bold text-xs">+</button>
+                        <div class="flex items-center bg-linen rounded-lg border border-stone-200">
+                            <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-stone-700 font-bold text-xs">-</button>
+                            <span class="px-2 text-xs font-bold text-stone-900">${item.qty}</span>
+                            <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-stone-700 font-bold text-xs">+</button>
                         </div>
                     </div>
                 `;
@@ -1050,12 +929,12 @@
 
             if (activeAccountTab === "saved") {
                 if (title) title.innerText = "Saved Items";
-                savedBtn.className = "flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon";
-                ordersBtn.className = "flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500";
+                savedBtn.className = "flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon-dark";
+                ordersBtn.className = "flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-stone-500";
             } else {
                 if (title) title.innerText = "Past Orders";
-                ordersBtn.className = "flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon";
-                savedBtn.className = "flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500";
+                ordersBtn.className = "flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon-dark";
+                savedBtn.className = "flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-stone-500";
             }
         }
 
@@ -1066,22 +945,22 @@
             if (activeAccountTab === "saved") {
                 const savedProducts = products.filter(p => savedIds.includes(p.id));
                 if (savedProducts.length === 0) {
-                    body.innerHTML = `<p class="text-center text-gray-500 text-xs py-8">Abhi koi item saved nahi hai. Kisi bhi item par 🤍 tap karke save karein.</p>`;
+                    body.innerHTML = `<p class="text-center text-stone-500 text-xs py-8">Abhi koi item saved nahi hai. Kisi bhi item par 🤍 tap karke save karein.</p>`;
                     return;
                 }
                 body.innerHTML = savedProducts.map(p => {
                     const defaultSize = (p.sizes && p.sizes[0]) || "Free Size";
                     return `
-                        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-gray-100">
+                        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-stone-200/80">
                             <div class="flex items-center gap-2.5 min-w-0" onclick="closeAccountModal(); openZoomModal(${p.id});">
                                 <img src="${p.img}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0">
-                                    <h4 class="text-xs font-semibold text-gray-900 truncate">${p.name}</h4>
-                                    <p class="text-xs text-maroon font-bold">${formatPrice(p.price)}</p>
+                                    <h4 class="text-xs font-semibold text-stone-900 truncate">${p.name}</h4>
+                                    <p class="text-xs text-maroon-dark font-bold">${formatPrice(p.price)}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button type="button" onclick="addToCart(${p.id}, '${defaultSize}'); closeAccountModal();" class="bg-maroon text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">
+                                <button type="button" onclick="addToCart(${p.id}, '${defaultSize}'); closeAccountModal();" class="bg-maroon text-gold-light text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">
                                     Add +
                                 </button>
                                 <button type="button" onclick="toggleSaveProduct(${p.id})" class="text-sm px-1.5 py-1">❤️</button>
@@ -1091,22 +970,22 @@
                 }).join('');
             } else {
                 if (pastOrders.length === 0) {
-                    body.innerHTML = `<p class="text-center text-gray-500 text-xs py-8">Abhi tak koi order record nahi hai. Bag se WhatsApp order bhejne par yahan save ho jayega.</p>`;
+                    body.innerHTML = `<p class="text-center text-stone-500 text-xs py-8">Abhi tak koi order record nahi hai. Bag se WhatsApp order bhejne par yahan save ho jayega.</p>`;
                     return;
                 }
                 body.innerHTML = pastOrders.map(ord => `
-                    <div class="bg-white p-3 rounded-xl border border-gray-100 space-y-2">
+                    <div class="bg-white p-3 rounded-xl border border-stone-200/80 space-y-2">
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-bold text-maroon-dark">#${ord.id}</span>
-                            <span class="text-gray-400">${ord.date}</span>
+                            <span class="text-stone-400">${ord.date}</span>
                         </div>
-                        <div class="text-[11px] text-gray-600">
+                        <div class="text-[11px] text-stone-600">
                             <p><span class="font-medium">Name:</span> ${ord.customer} • <span class="font-medium">Area:</span> ${ord.village}</p>
-                            <p class="mt-1 text-gray-800">${ord.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", ")}</p>
+                            <p class="mt-1 text-stone-800">${ord.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", ")}</p>
                         </div>
-                        <div class="flex items-center justify-between pt-1 border-t border-dashed border-gray-100">
-                            <span class="text-xs font-bold text-maroon">${ord.totalLabel}</span>
-                            <button type="button" onclick="reorderFromHistory('${ord.id}')" class="bg-gold/25 hover:bg-gold/40 text-maroon-dark font-semibold text-[11px] px-2.5 py-1 rounded-lg">
+                        <div class="flex items-center justify-between pt-1 border-t border-dashed border-stone-200">
+                            <span class="text-xs font-bold text-maroon-dark">${ord.totalLabel}</span>
+                            <button type="button" onclick="reorderFromHistory('${ord.id}')" class="bg-linen hover:bg-stone-200/70 text-maroon-dark border border-gold/40 font-semibold text-[11px] px-2.5 py-1 rounded-lg">
                                 Reorder
                             </button>
                         </div>
@@ -1183,4 +1062,6 @@
 </body>
 </html>
 
-    
+
+
+                                
