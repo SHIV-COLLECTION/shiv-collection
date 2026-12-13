@@ -68,22 +68,22 @@
 </head>
 <body class="bg-cream text-gray-800 font-sans antialiased pb-28">
 
-    <!-- Sticky Header with Shop Logo, Full Address & Saved/Orders Quick Buttons -->
+    <!-- Sticky Header with Full Shop Name, Address & Saved/Orders Quick Buttons -->
     <header class="sticky top-0 z-30 bg-maroon text-white shadow-md">
-        <div class="max-w-4xl mx-auto px-4 pt-3 pb-3">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-3 pb-3">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-3 min-w-0">
+                <div class="flex items-center gap-2.5">
                     <img 
                         src="logo.png" 
                         alt="Shiv Collection Khempura Choraha Glass Factory Udaipur Logo" 
-                        class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-gold bg-white shadow-md shrink-0"
+                        class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-gold bg-white shadow-md shrink-0"
                         onerror="this.style.display='none'"
                     >
-                    <div class="min-w-0">
-                        <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-gold-light leading-tight truncate">
+                    <div>
+                        <h1 class="font-serif text-base sm:text-2xl font-bold tracking-wide text-gold-light leading-tight">
                             Shiv Collection
                         </h1>
-                        <p class="text-[11px] sm:text-xs text-gray-200 tracking-wide truncate">
+                        <p class="text-[10px] sm:text-xs text-gray-200 tracking-wide leading-snug">
                             Khempura Choraha, Glass Factory, Udaipur
                         </p>
                     </div>
@@ -94,20 +94,20 @@
                     <button 
                         type="button"
                         onclick="openAccountModal('saved')"
-                        class="bg-maroon-dark hover:bg-maroon-light border border-gold/40 text-gold-light text-xs font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95"
+                        class="bg-maroon-dark hover:bg-maroon-light border border-gold/40 text-gold-light text-[11px] sm:text-xs font-medium px-2 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95"
                     >
                         <span>❤️</span>
                         <span>Saved</span>
-                        <span id="savedBadgeCount" class="bg-gold text-maroon-dark font-bold text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                        <span id="savedBadgeCount" class="bg-gold text-maroon-dark font-bold text-[10px] px-1.5 rounded-full">0</span>
                     </button>
                     <button 
                         type="button"
                         onclick="openAccountModal('orders')"
-                        class="bg-maroon-dark hover:bg-maroon-light border border-gold/40 text-gold-light text-xs font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95"
+                        class="bg-maroon-dark hover:bg-maroon-light border border-gold/40 text-gold-light text-[11px] sm:text-xs font-medium px-2 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95"
                     >
                         <span>🧾</span>
                         <span>Orders</span>
-                        <span id="ordersBadgeCount" class="bg-white/15 text-white font-bold text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                        <span id="ordersBadgeCount" class="bg-white/15 text-white font-bold text-[10px] px-1.5 rounded-full">0</span>
                     </button>
                 </div>
             </div>
@@ -188,8 +188,9 @@
                 Available Collections: Latest Sarees, Designer Sarees, Wedding Penavani, Men's Aesthetic Shirts, Casual & Formal Shirts, Baggy Pants, Cargo Pants, Trousers, Kurtis & Ethnic Wear at Khempura Choraha, Glass Factory, Udaipur.
             </p>
         </footer>
-                        </main>
-               <!-- Flipkart-Style Product Detail & Zoom Modal with Size Selector & Wishlist -->
+    </main>
+
+    <!-- Flipkart-Style Product Detail & Zoom Modal with Size Selector & Wishlist -->
     <div id="imageZoomModal" class="fixed inset-0 z-50 hidden bg-black/90 flex flex-col justify-between p-4 overflow-y-auto">
         <div class="flex items-center justify-between text-white max-w-3xl w-full mx-auto">
             <div>
@@ -364,14 +365,11 @@
         const SAVED_KEY = "shiv_collection_saved_v1";
         const ORDERS_KEY = "shiv_collection_orders_v1";
 
-        // Festival banner window: 4 days before to 4 days after festival date
         const FESTIVAL_DAYS_BEFORE = 4;
         const FESTIVAL_DAYS_AFTER = 4;
-        // Set to a festival key (e.g. "diwali", "holi", "raksha_bandhan") only if you want to preview manually, else null for auto-calendar
         const FORCE_FESTIVAL_KEY = null;
 
         const HINDU_FESTIVALS = [
-            // 2026 Dates
             { key: "raksha_bandhan_2026", priority: 2, icon: "🧵", tag: "रक्षाबंधन विशेष", heading: "रक्षाबंधन की हार्दिक शुभकामनाएं!", subtext: "भाई-बहन के प्यार के पर्व पर शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर से विशेष कलेक्शन।" },
             { key: "janmashtami_2026", priority: 2, icon: "🦚", tag: "जन्माष्टमी विशेष", heading: "श्रीकृष्ण जन्माष्टमी की हार्दिक शुभकामनाएं!", subtext: "उत्सव व पारंपरिक परिधान के लिए पधारें — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "ganesh_chaturthi_2026", priority: 2, icon: "🐘", tag: "गणेश चतुर्थी विशेष", heading: "गणेश चतुर्थी की मंगलमय शुभकामनाएं!", subtext: "शुभ अवसरों के नए परिधान — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
@@ -380,8 +378,6 @@
             { key: "karwa_chauth_2026", priority: 2, icon: "🌕", tag: "करवा चौथ विशेष", heading: "करवा चौथ की हार्दिक शुभकामनाएं!", subtext: "साड़ी, पहनावनी व एथनिक वियर • शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "dhanteras_2026", priority: 3, icon: "🪙", tag: "धनतेरस विशेष", heading: "धनतेरस की हार्दिक शुभकामनाएं!", subtext: "शुभ खरीदारी व नए कलेक्शन के लिए पधारें — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "diwali_2026", priority: 5, icon: "🪔", tag: "दीपावली विशेष", heading: "शुभ दीपावली की हार्दिक शुभकामनाएं!", subtext: "रोशनी के पर्व पर खुशियों व समृद्धि की कामना • शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
-
-            // 2027 Dates (calendar dates for 2027)
             { key: "makar_sankranti_2027", date: "2027-01-14", priority: 2, icon: "🪁", tag: "मकर संक्रांति विशेष", heading: "मकर संक्रांति की हार्दिक शुभकामनाएं!", subtext: "उत्तरायण व मकर संक्रांति के शुभ अवसर पर — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "maha_shivaratri_2027", date: "2027-03-06", priority: 3, icon: "🕉️", tag: "महाशिवरात्रि विशेष", heading: "हर-हर महादेव • महाशिवरात्रि की शुभकामनाएं!", subtext: "भगवान शिव के आशीर्वाद व नए परिधान — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "holi_2027", date: "2027-03-22", priority: 4, icon: "🎨", tag: "होली विशेष", heading: "होली के पावन पर्व की हार्दिक शुभकामनाएं!", subtext: "रंगों के त्योहार पर खुशियों की बौछार • शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
@@ -447,12 +443,9 @@
             }
         ];
 
-        const categories = [
-            "All",
-            "Sarees",
-            "Daily Wear & Readymade"
-        ];
-                        let activeCategory = "All";
+        const categories = ["All", "Sarees", "Daily Wear & Readymade"];
+
+        let activeCategory = "All";
         let searchQuery = "";
         let cart = [];
         let savedIds = loadFromStorage(SAVED_KEY, []);
@@ -559,9 +552,7 @@
         function saveToStorage(key, value) {
             try {
                 localStorage.setItem(key, JSON.stringify(value));
-            } catch (e) {
-                // Ignore storage quota errors
-            }
+            } catch (e) {}
         }
 
         function formatPrice(price) {
@@ -727,11 +718,7 @@
                             `}
                         </div>
                     </div>
-                `;
-            }).join('');
-        }
-
-        function syncDetailModalButtons(product) {
+             function syncDetailModalButtons(product) {
             const saveBtn = document.getElementById('zoomModalSaveBtn');
             if (saveBtn) {
                 saveBtn.innerText = isSaved(product.id) ? "❤️ Saved" : "🤍 Save";
@@ -896,17 +883,8 @@
         function updateCartUI() {
             const totals = getCartTotals();
             const bar = document.getElementById('floatingCartBar');
-            document.getElementById('cartTotalQty').innerText = totals.totalQty;
-            document.getElementById('cartTotalPrice').innerText = formatCartSummaryTotal(totals);
-
-            if (totals.totalQty > 0) {
-                bar.classList.remove('translate-y-28');
-            } else {
-                bar.classList.add('translate-y-28');
-            }
-        }
-
-        function openCartModal() {
+            document.getElementById('cartTotalQty').innerText =
+                function openCartModal() {
             renderCartModalItems();
             document.getElementById('cartModal').classList.remove('hidden');
         }
@@ -918,7 +896,162 @@
         function renderCartModalItems() {
             const container = document.getElementById('cartItemsContainer');
             const totals = getCartTotals();
-            function sendWhatsAppOrder() {
+            document.getElementById('modalTotalPrice').innerText = formatCartSummaryTotal(totals);
+
+            container.innerHTML = cart.map((item, idx) => {
+                const linePrice = typeof item.product.price === "number"
+                    ? `₹${item.product.price * item.qty}`
+                    : "Price on WhatsApp";
+                return `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-gray-100">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${item.product.img}" alt="${item.product.name}" class="w-12 h-12 rounded-lg object-cover">
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-900">${item.product.name}</h4>
+                                <p class="text-[11px] text-gray-500">Size: <span class="font-semibold text-gray-700">${item.size}</span></p>
+                                <p class="text-xs text-maroon font-bold">${linePrice}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-gray-100 rounded-lg">
+                            <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-gray-700 font-bold text-xs">-</button>
+                            <span class="px-2 text-xs font-bold">${item.qty}</span>
+                            <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-gray-700 font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function recordPastOrder(name, village, totals) {
+            const orderEntry = {
+                id: "SC-" + Date.now().toString().slice(-6),
+                date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+                customer: name,
+                village: village,
+                totalLabel: formatCartSummaryTotal(totals),
+                items: cart.map(item => ({
+                    productId: item.product.id,
+                    name: item.product.name,
+                    size: item.size,
+                    qty: item.qty
+                }))
+            };
+            pastOrders.unshift(orderEntry);
+            pastOrders = pastOrders.slice(0, 15);
+            saveToStorage(ORDERS_KEY, pastOrders);
+            updateHeaderBadges();
+        }
+
+        function reorderFromHistory(orderId) {
+            const found = pastOrders.find(o => o.id === orderId);
+            if (!found) return;
+            let addedCount = 0;
+            found.items.forEach(savedItem => {
+                const prod = products.find(p => p.id === savedItem.productId);
+                if (prod) {
+                    for (let i = 0; i < (savedItem.qty || 1); i++) {
+                        addToCart(prod.id, savedItem.size || "Free Size");
+                    }
+                    addedCount++;
+                }
+            });
+            if (addedCount > 0) {
+                closeAccountModal();
+                openCartModal();
+            }
+        }
+
+        function openAccountModal(tab = "saved") {
+            activeAccountTab = tab;
+            updateHeaderBadges();
+            syncAccountTabStyles();
+            renderAccountModalBody();
+            document.getElementById('accountModal').classList.remove('hidden');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('accountModal').classList.add('hidden');
+        }
+
+        function switchAccountTab(tab) {
+            activeAccountTab = tab;
+            syncAccountTabStyles();
+            renderAccountModalBody();
+        }
+
+        function syncAccountTabStyles() {
+            const title = document.getElementById('accountModalTitle');
+            const savedBtn = document.getElementById('tabSavedBtn');
+            const ordersBtn = document.getElementById('tabOrdersBtn');
+
+            if (activeAccountTab === "saved") {
+                if (title) title.innerText = "Saved Items";
+                savedBtn.className = "flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon";
+                ordersBtn.className = "flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500";
+            } else {
+                if (title) title.innerText = "Past Orders";
+                ordersBtn.className = "flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon";
+                savedBtn.className = "flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500";
+            }
+        }
+
+        function renderAccountModalBody() {
+            const body = document.getElementById('accountModalBody');
+            if (!body) return;
+
+            if (activeAccountTab === "saved") {
+                const savedProducts = products.filter(p => savedIds.includes(p.id));
+                if (savedProducts.length === 0) {
+                    body.innerHTML = `<p class="text-center text-gray-500 text-xs py-8">Abhi koi item saved nahi hai. Kisi bhi item par 🤍 tap karke save karein.</p>`;
+                    return;
+                }
+                body.innerHTML = savedProducts.map(p => {
+                    const defaultSize = (p.sizes && p.sizes[0]) || "Free Size";
+                    return `
+                        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-gray-100">
+                            <div class="flex items-center gap-2.5 min-w-0" onclick="closeAccountModal(); openZoomModal(${p.id});">
+                                <img src="${p.img}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <h4 class="text-xs font-semibold text-gray-900 truncate">${p.name}</h4>
+                                    <p class="text-xs text-maroon font-bold">${formatPrice(p.price)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="addToCart(${p.id}, '${defaultSize}'); closeAccountModal();" class="bg-maroon text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">
+                                    Add +
+                                </button>
+                                <button type="button" onclick="toggleSaveProduct(${p.id})" class="text-sm px-1.5 py-1">❤️</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                if (pastOrders.length === 0) {
+                    body.innerHTML = `<p class="text-center text-gray-500 text-xs py-8">Abhi tak koi order record nahi hai. Bag se WhatsApp order bhejne par yahan save ho jayega.</p>`;
+                    return;
+                }
+                body.innerHTML = pastOrders.map(ord => `
+                    <div class="bg-white p-3 rounded-xl border border-gray-100 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-maroon-dark">#${ord.id}</span>
+                            <span class="text-gray-400">${ord.date}</span>
+                        </div>
+                        <div class="text-[11px] text-gray-600">
+                            <p><span class="font-medium">Name:</span> ${ord.customer} • <span class="font-medium">Area:</span> ${ord.village}</p>
+                            <p class="mt-1 text-gray-800">${ord.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", ")}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-1 border-t border-dashed border-gray-100">
+                            <span class="text-xs font-bold text-maroon">${ord.totalLabel}</span>
+                            <button type="button" onclick="reorderFromHistory('${ord.id}')" class="bg-gold/25 hover:bg-gold/40 text-maroon-dark font-semibold text-[11px] px-2.5 py-1 rounded-lg">
+                                Reorder
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function sendWhatsAppOrder() {
             const name = document.getElementById('custName').value.trim();
             const village = document.getElementById('custVillage').value.trim();
 
@@ -986,3 +1119,4 @@
 </body>
 </html>
 
+    
