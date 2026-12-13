@@ -5,19 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-    <!-- SEO Title & Meta Tags for Shiv Collection Khempura Choraha, Glass Factory Udaipur -->
     <title>Shiv Collection Udaipur | Khempura Choraha, Glass Factory | Saree, Shirt & Baggy Pant</title>
     <meta name="description" content="Shiv Collection - Khempura Choraha, Glass Factory, Udaipur. Mewar's trusted cloth & penavani shop. Shop latest sarees, designer sarees, aesthetic shirts, casual shirts, baggy pants, cargo pants, kurti & fashion at Khempura Choraha, Glass Factory, Udaipur.">
     <meta name="keywords" content="Shiv Collection, Shiv Colection, Shiv Collection Udaipur, Shiv Collection Khempura Choraha, Shiv Collection Glass Factory Udaipur, Khempura Choraha cloth shop, Glass Factory Udaipur cloth shop, Udaipur cloth shop, Mewar trusted penavani shop, latest saree, designer saree, silk saree, wedding saree, saree near me, shirt, aesthetic shirt, casual shirt, formal shirt, pant, baggy pant, cargo pant, jeans, trousers, kurti, ethnic wear, men's wear Udaipur, women's wear Udaipur, clothing store near me">
     <meta name="robots" content="index, follow">
 
-    <!-- Shop Logo in Browser Tab & Google Search Icon -->
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display for soft aesthetic boutique feel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -69,51 +65,49 @@
 </head>
 <body class="bg-cream text-stone-800 font-sans antialiased pb-28">
 
-    <!-- Light Aesthetic Sticky Header with Bigger Logo, Full Shop Name & Address -->
+    <!-- Light Aesthetic Header with Spacious Shop Name, Address & Saved/Orders Bar -->
     <header class="sticky top-0 z-30 bg-linen/95 backdrop-blur-md text-stone-900 border-b border-stone-200/90 shadow-xs">
-        <div class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-3 pb-3">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-3 min-w-0">
-                    <img 
-                        src="logo.png" 
-                        alt="Shiv Collection Khempura Choraha Glass Factory Udaipur Logo" 
-                        class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-gold bg-white shadow-sm shrink-0"
-                        onerror="this.style.display='none'"
-                    >
-                    <div class="min-w-0">
-                        <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-maroon-dark leading-tight truncate">
-                            Shiv Collection
-                        </h1>
-                        <p class="text-[11px] sm:text-xs text-stone-600 font-medium leading-snug">
-                            Khempura Choraha, Glass Factory, Udaipur
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Saved & Past Orders Quick Buttons -->
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button 
-                        type="button"
-                        onclick="openAccountModal('saved')"
-                        class="bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-2xs transition active:scale-95"
-                    >
-                        <span>❤️</span>
-                        <span>Saved</span>
-                        <span id="savedBadgeCount" class="bg-maroon text-gold-light font-bold text-[10px] px-1.5 rounded-full">0</span>
-                    </button>
-                    <button 
-                        type="button"
-                        onclick="openAccountModal('orders')"
-                        class="bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-2xs transition active:scale-95"
-                    >
-                        <span>🧾</span>
-                        <span>Orders</span>
-                        <span id="ordersBadgeCount" class="bg-stone-200 text-stone-800 font-bold text-[10px] px-1.5 rounded-full">0</span>
-                    </button>
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-3 pb-3 space-y-2.5">
+            <div class="flex items-center gap-3">
+                <img 
+                    src="logo.png" 
+                    alt="Shiv Collection Khempura Choraha Glass Factory Udaipur Logo" 
+                    class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-gold bg-white shadow-sm shrink-0"
+                    onerror="this.style.display='none'"
+                >
+                <div class="min-w-0 flex-1">
+                    <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-maroon-dark leading-tight">
+                        Shiv Collection
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-stone-600 font-medium leading-snug">
+                        Khempura Choraha, Glass Factory, Udaipur
+                    </p>
                 </div>
             </div>
 
-            <!-- Soft Search Bar -->
+            <!-- Saved & Orders Row -->
+            <div class="flex items-center gap-2">
+                <button 
+                    type="button"
+                    onclick="openAccountModal('saved')"
+                    class="flex-1 bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95"
+                >
+                    <span>❤️</span>
+                    <span>Saved Items</span>
+                    <span id="savedBadgeCount" class="bg-maroon text-gold-light font-bold text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+                <button 
+                    type="button"
+                    onclick="openAccountModal('orders')"
+                    class="flex-1 bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95"
+                >
+                    <span>🧾</span>
+                    <span>Past Orders</span>
+                    <span id="ordersBadgeCount" class="bg-stone-200 text-stone-800 font-bold text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- Search Bar -->
             <div class="relative">
                 <input 
                     type="text" 
@@ -129,15 +123,12 @@
 
         <!-- Category Filter Pills -->
         <div class="bg-cream/95 border-t border-stone-200/70">
-            <div id="categoryContainer" class="max-w-4xl mx-auto px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
-                <!-- Pills injected by JS -->
-            </div>
+            <div id="categoryContainer" class="max-w-4xl mx-auto px-4 py-2.5 flex gap-2 overflow-x-auto no-scrollbar"></div>
         </div>
     </header>
 
-    <!-- Main Content: Product Grid -->
     <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4">
-                  <!-- Auto Hindu Festival Shubhkamnaye Banner (Shows 4 days before to 4 days after festival) -->
+        <!-- Auto Hindu Festival Banner -->
         <section id="festivalBanner" class="hidden mb-4 rounded-2xl overflow-hidden shadow-xs border border-gold/60 bg-linen text-stone-900 p-3.5 sm:p-4">
             <div class="flex items-start justify-between gap-3">
                 <div class="space-y-1">
@@ -163,20 +154,113 @@
             </div>
         </section>
 
-        <!-- Section Info -->
         <div class="flex items-center justify-between mb-3 px-1">
             <h2 id="sectionTitle" class="text-xs sm:text-sm font-semibold text-maroon-dark uppercase tracking-wider">All Collections</h2>
             <span id="itemCount" class="text-xs text-stone-500 font-medium">0 items</span>
         </div>
 
-        <!-- Grid -->
-        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-            <!-- Product Cards injected by JS -->
+        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+
+        <div id="emptyState" class="hidden text-center py-12">
+            <p class="text-stone-500 text-sm">Koi item nahi mila. Kuch aur search karein!</p>
         </div>
 
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden text-center py-
-              <!-- Floating Bottom Cart Bar (Light Aesthetic Style) -->
+        <footer class="mt-10 pt-5 border-t border-stone-200/80 text-center text-xs text-stone-500 space-y-1.5">
+            <p class="font-semibold text-maroon-dark">Shiv Collection — Khempura Choraha, Glass Factory, Udaipur</p>
+            <p class="text-stone-600 font-medium">
+                Address: Khempura Choraha, Glass Factory, Udaipur, Rajasthan
+            </p>
+            <p>
+                Available Collections: Latest Sarees, Designer Sarees, Wedding Penavani, Men's Aesthetic Shirts, Casual & Formal Shirts, Baggy Pants, Cargo Pants, Trousers, Kurtis & Ethnic Wear at Khempura Choraha, Glass Factory, Udaipur.
+            </p>
+        </footer>
+    </main>
+
+    <!-- Flipkart-Style Product Detail & Zoom Modal -->
+    <div id="imageZoomModal" class="fixed inset-0 z-50 hidden bg-stone-900/80 backdrop-blur-xs flex flex-col justify-between p-4 overflow-y-auto">
+        <div class="flex items-center justify-between text-white max-w-3xl w-full mx-auto gap-2">
+            <div class="min-w-0">
+                <h3 id="zoomModalTitle" class="font-serif text-base sm:text-lg font-bold text-gold-light truncate">Product Name</h3>
+                <p id="zoomModalPrice" class="text-xs text-stone-200">₹300</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="zoomModalSaveBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white rounded-full px-3 py-1.5 text-xs font-medium transition">
+                    🤍 Save
+                </button>
+                <button id="zoomModalShareBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white rounded-full px-3 py-1.5 text-xs font-medium transition">
+                    🔗 Share
+                </button>
+                <button type="button" onclick="closeZoomModal()" class="bg-white/15 hover:bg-white/25 text-white rounded-full p-2 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center overflow-auto my-3 min-h-[220px]" onclick="if(event.target === this) closeZoomModal()">
+            <img 
+                id="zoomModalImg" 
+                src="" 
+                alt="Product Detail View" 
+                onclick="toggleImageZoom()"
+                class="max-h-[46vh] max-w-[90vw] rounded-xl object-contain shadow-2xl bg-white p-1"
+            >
+        </div>
+
+        <div class="max-w-3xl w-full mx-auto bg-cream text-stone-800 border border-stone-200 rounded-2xl p-3.5 space-y-2.5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-maroon-dark font-medium">
+                <span id="zoomModalFabric">Fabric: Premium Quality</span>
+                <span>Khempura Choraha, Glass Factory, Udaipur</span>
+            </div>
+            <p id="zoomModalDesc" class="text-xs text-stone-600 leading-relaxed"></p>
+
+            <div>
+                <p class="text-[11px] text-stone-600 mb-1.5 font-semibold">Select Size (Flipkart Style):</p>
+                <div id="sizeSelectorContainer" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+                <button type="button" onclick="toggleImageZoom()" class="bg-linen hover:bg-stone-200/70 text-stone-800 border border-stone-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl">
+                    🔍 Zoom
+                </button>
+                <button id="zoomModalAddBtn" type="button" class="flex-1 bg-maroon hover:bg-maroon-dark text-gold-light font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-xs">
+                    Add to Bag +
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Items & Past Orders Modal -->
+    <div id="accountModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs" onclick="closeAccountModal()"></div>
+        <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:bottom-auto w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="bg-linen text-stone-900 border-b border-stone-200 px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 id="accountModalTitle" class="font-serif text-lg font-bold text-maroon-dark">Saved Items</h3>
+                    <p class="text-xs text-stone-600">Tap any saved item to open & add</p>
+                </div>
+                <button type="button" onclick="closeAccountModal()" class="p-1.5 rounded-full hover:bg-white text-stone-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex border-b border-stone-200 bg-white">
+                <button id="tabSavedBtn" type="button" onclick="switchAccountTab('saved')" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-maroon text-maroon-dark">
+                    ❤️ Saved (<span id="tabSavedCount">0</span>)
+                </button>
+                <button id="tabOrdersBtn" type="button" onclick="switchAccountTab('orders')" class="flex-1 py-2.5 text-xs font-semibold border-b-2 border-transparent text-stone-500">
+                    🧾 Past Orders (<span id="tabOrdersCount">0</span>)
+                </button>
+            </div>
+
+            <div id="accountModalBody" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- Floating Bottom Cart Bar -->
     <div id="floatingCartBar" class="fixed bottom-3 left-3 right-3 z-40 max-w-4xl mx-auto transition-transform duration-300 translate-y-28">
         <div class="bg-white/95 backdrop-blur-md text-stone-900 rounded-2xl shadow-xl border border-gold/50 p-3 flex items-center justify-between">
             <div class="flex items-center gap-3 pl-1">
@@ -201,11 +285,11 @@
         </div>
     </div>
 
-    <!-- Order Summary Modal / Drawer -->
+    <!-- Order Summary Modal with Size Selector + 2 Order Options (WhatsApp & Email) -->
     <div id="cartModal" class="fixed inset-0 z-50 hidden">
         <div class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs" onclick="closeCartModal()"></div>
         
-        <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:bottom-auto w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="absolute bottom-0 left-0 right-0 sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:bottom-auto w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-2xl shadow-2xl border border-stone-200 max-h-[92vh] flex flex-col overflow-hidden">
             
             <div class="bg-linen text-stone-900 border-b border-stone-200 px-5 py-4 flex items-center justify-between">
                 <div>
@@ -219,8 +303,7 @@
                 </button>
             </div>
 
-            <div id="cartItemsContainer" class="p-4 overflow-y-auto space-y-3
-                                </div>
+            <div id="cartItemsContainer" class="p-4 overflow-y-auto space-y-3 flex-1 max-h-60 sm:max-h-72"></div>
 
             <div class="p-4 bg-white border-t border-stone-200 space-y-3">
                 <div class="flex justify-between items-center text-sm font-semibold text-stone-800 pb-1 border-b border-dashed border-stone-200">
@@ -239,26 +322,40 @@
                     </div>
                 </div>
 
-                <button 
-                    type="button"
-                    onclick="sendWhatsAppOrder()" 
-                    class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-98"
-                >
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.313.328-.141.625.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
-                    </svg>
-                    Send Order on WhatsApp
-                </button>
+                <!-- 2 Order Options: WhatsApp Number & Email -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+                    <button 
+                        type="button"
+                        onclick="sendWhatsAppOrder()" 
+                        class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition active:scale-98"
+                    >
+                        <span>📱</span>
+                        <span>Order on WhatsApp</span>
+                    </button>
+
+                    <button 
+                        type="button"
+                        onclick="sendEmailOrder()" 
+                        class="w-full bg-maroon hover:bg-maroon-dark text-gold-light font-bold py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm transition active:scale-98"
+                    >
+                        <span>✉️</span>
+                        <span>Order via Email</span>
+                    </button>
+                </div>
+                <p class="text-[10px] text-center text-stone-400">
+                    WhatsApp: 9950615757 • Email: shaileshkhatik086@gmail.com
+                </p>
             </div>
         </div>
     </div>
-
     <!-- Custom Toast Notification -->
     <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
         Added to bag!
     </div>
+
     <script>
         const WHATSAPP_NUMBER = "919950615757";
+        const ORDER_EMAIL = "shaileshkhatik086@gmail.com";
         const SAVED_KEY = "shiv_collection_saved_v1";
         const ORDERS_KEY = "shiv_collection_orders_v1";
 
@@ -288,7 +385,7 @@
             { key: "dhanteras_2027", date: "2027-10-27", priority: 3, icon: "🪙", tag: "धनतेरस विशेष", heading: "धनतेरस की हार्दिक शुभकामनाएं!", subtext: "शुभ अवसर पर नए कलेक्शन के लिए पधारें — शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" },
             { key: "diwali_2027", date: "2027-10-29", priority: 5, icon: "🪔", tag: "दीपावली विशेष", heading: "शुभ दीपावली की हार्दिक शुभकामनाएं!", subtext: "दीपावली के पावन पर्व की हार्दिक बधाई • शिव कलेक्शन, खेमपुरा चौराहा, ग्लास फैक्ट्री, उदयपुर।" }
         ];
-                    const products = [
+                const products = [
             {
                 id: 1,
                 name: "Classic Black Shirt",
@@ -346,313 +443,8 @@
                 badgeColor: "bg-maroon text-gold-light",
                 fabric: "Striped Cotton Blend • Comfort Fit",
                 sizes: ["M", "L"],
-                desc: "Trendy striped aesthetic shirt in cream, blue & green shades. Available in M & L at Shiv Collection.",
-                img: "stripedshirt.jpg"
-            },
-            {
-                id: 6,
-                name: "Geometric Aesthetic Shirt",
-                category: "Daily Wear & Readymade",
-                price: null,
-                badge: "Aesthetic Edit",
-                badgeColor: "bg-stone-800 text-gold-light",
-                fabric: "Textured Patterned Cotton • Comfort Fit",
-                sizes: ["M", "L", "XL"],
-                desc: "Aesthetic patterned shirt in dusty rose, sky blue & mint green shades at Shiv Collection.",
-                img: "aestheticshirt2.jpg"
-            },
-            {
-                id: 7,
-                name: "Five Star Floral Saree",
-                category: "Sarees",
-                price: null,
-                badge: "New Saree",
-                badgeColor: "bg-maroon text-gold-light",
-                fabric: "Floral Printed Saree • With Blouse",
-                sizes: ["Free Size"],
-                desc: "Elegant Five Star floral print saree with contrast border in multiple shades at Shiv Collection.",
-                img: "fivestarsaree.jpg"
-            }
-        ];
-
-        const categories = ["All", "Sarees", "Daily Wear & Readymade"];
-                    let activeCategory = "All";
-        let searchQuery = "";
-        let cart = [];
-        let savedIds = loadFromStorage(SAVED_KEY, []);
-        let pastOrders = loadFromStorage(ORDERS_KEY, []);
-        let activeDetailProductId = null;
-        let activeDetailSize = null;
-        let activeAccountTab = "saved";
-
-        function parseLocalDate(dateStr) {
-            const parts = dateStr.split("-").map(Number);
-            return new Date(parts[0], parts[1] - 1, parts[2]);
-        }
-
-        function getTodayStart() {
-            const now = new Date();
-            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        }
-
-        function getActiveFestival() {
-            if (FORCE_FESTIVAL_KEY) {
-                const forced = HINDU_FESTIVALS.find(f => f.key === FORCE_FESTIVAL_KEY || f.key.startsWith(FORCE_FESTIVAL_KEY + "_"));
-                if (forced) return forced;
-            }
-
-            const today = getTodayStart();
-            const msPerDay = 24 * 60 * 60 * 1000;
-            const candidates = [];
-
-            for (const fest of HINDU_FESTIVALS) {
-                if (!fest.date) continue;
-                const festDate = parseLocalDate(fest.date);
-                const startWindow = new Date(festDate.getTime() - FESTIVAL_DAYS_BEFORE * msPerDay);
-                const endWindow = new Date(festDate.getTime() + FESTIVAL_DAYS_AFTER * msPerDay);
-
-                if (today >= startWindow && today <= endWindow) {
-                    const diffDays = Math.round((festDate.getTime() - today.getTime()) / msPerDay);
-                    candidates.push({
-                        fest,
-                        absDistance: Math.abs(diffDays),
-                        isUpcomingOrToday: diffDays >= 0 ? 1 : 0,
-                        priority: fest.priority || 1
-                    });
-                }
-            }
-
-            if (candidates.length === 0) return null;
-
-            candidates.sort((a, b) => {
-                if (a.absDistance !== b.absDistance) return a.absDistance - b.absDistance;
-                if (a.isUpcomingOrToday !== b.isUpcomingOrToday) return b.isUpcomingOrToday - a.isUpcomingOrToday;
-                return b.priority - a.priority;
-            });
-
-            return candidates[0].fest;
-        }
-
-        function renderFestivalBanner() {
-            const banner = document.getElementById('festivalBanner');
-            if (!banner) return;
-
-            const fest = getActiveFestival();
-            if (!fest) {
-                banner.classList.add('hidden');
-                return;
-            }
-
-            const dismissKey = `shiv_fest_dismissed_${fest.key}`;
-            try {
-                if (sessionStorage.getItem(dismissKey) === "1") {
-                    banner.classList.add('hidden');
-                    return;
-                }
-            } catch (e) {}
-
-            document.getElementById('festivalIcon').innerText = fest.icon || "🪔";
-            document.getElementById('festivalTag').innerText = fest.tag || "Festive Shubhkamnaye";
-            document.getElementById('festivalHeading').innerText = fest.heading;
-            document.getElementById('festivalSubtext').innerText = fest.subtext;
-            banner.dataset.festKey = fest.key;
-            banner.classList.remove('hidden');
-        }
-
-        function dismissFestivalBanner() {
-            const banner = document.getElementById('festivalBanner');
-            if (!banner) return;
-            const key = banner.dataset.festKey;
-            if (key) {
-                try {
-                    sessionStorage.setItem(`shiv_fest_dismissed_${key}`, "1");
-                } catch (e) {}
-            }
-            banner.classList.add('hidden');
-        }
-
-        function loadFromStorage(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (e) {
-                return fallback;
-            }
-        }
-
-        function saveToStorage(key, value) {
-            try {
-                localStorage.setItem(key, JSON.stringify(value));
-            } catch (e) {}
-        }
-
-        function formatPrice(price) {
-            return typeof price === "number" ? `₹${price}` : "Price on WhatsApp";
-        }
-
-        function isSaved(productId) {
-            return savedIds.includes(productId);
-        }
-
-        function toggleSaveProduct(productId, event) {
-            if (event) event.stopPropagation();
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            if (isSaved(productId)) {
-                savedIds = savedIds.filter(id => id !== productId);
-                showToast(`Removed "${product.name}" from Saved`);
-            } else {
-                savedIds.push(productId);
-                showToast(`Saved "${product.name}" ❤️`);
-            }
-
-            saveToStorage(SAVED_KEY, savedIds);
-            updateHeaderBadges();
-            renderProducts();
-            if (activeDetailProductId === productId) {
-                syncDetailModalButtons(product);
-            }
-            if (!document.getElementById('accountModal').classList.contains('hidden') && activeAccountTab === 'saved') {
-                renderAccountModalBody();
-            }
-        }
-
-        function updateHeaderBadges() {
-            const savedBadge = document.getElementById('savedBadgeCount');
-            const ordersBadge = document.getElementById('ordersBadgeCount');
-            const tabSaved = document.getElementById('tabSavedCount');
-            const tabOrders = document.getElementById('tabOrdersCount');
-
-            if (savedBadge) savedBadge.innerText = savedIds.length;
-            if (ordersBadge) ordersBadge.innerText = pastOrders.length;
-            if (tabSaved) tabSaved.innerText = savedIds.length;
-            if (tabOrders) tabOrders.innerText = pastOrders.length;
-        }
-
-        function renderCategories() {
-            const container = document.getElementById('categoryContainer');
-            if (!container) return;
-
-            container.innerHTML = categories.map(cat => {
-                const isActive = cat === activeCategory;
-                return `
-                    <button 
-                        type="button"
-                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
-                        class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
-                            isActive 
-                            ? 'bg-maroon text-gold-light shadow-2xs' 
-                            : 'bg-white text-stone-700 border border-stone-200/90 hover:border-maroon/40'
-                        }"
-                    >
-                        ${cat}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectCategory(cat) {
-            activeCategory = cat;
-            const titleEl = document.getElementById('sectionTitle');
-            if (titleEl) {
-                titleEl.innerText = cat === "All" ? "All Collections" : cat;
-            }
-            renderCategories();
-            renderProducts();
-        }
-
-        function renderProducts() {
-            const grid = document.getElementById('productGrid');
-            const emptyState = document.getElementById('emptyState');
-            const itemCount = document.getElementById('itemCount');
-            if (!grid || !emptyState || !itemCount) return;
-
-            const filtered = products.filter(p => {
-                const matchesCat = activeCategory === "All" || p.category === activeCategory;
-                const matchesSearch = !searchQuery ||
-                                      p.name.toLowerCase().includes(searchQuery) || 
-                                      p.desc.toLowerCase().includes(searchQuery) ||
-                                      p.category.toLowerCase().includes(searchQuery);
-                return matchesCat && matchesSearch;
-            });
-
-            itemCount.innerText = `${filtered.length} item${filtered.length !== 1 ? 's' : ''}`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(p => {
-                const defaultSize = (p.sizes && p.sizes[0]) || "Free Size";
-                const cartMatches = cart.filter(item => item.product.id === p.id);
-                const qty = cartMatches.reduce((sum, item) => sum + item.qty, 0);
-                const priceText = formatPrice(p.price);
-                const saved = isSaved(p.id);
-                const priceClass = typeof p.price === "number"
-                    ? "text-sm sm:text-base font-bold text-maroon-dark"
-                    : "text-[11px] sm:text-xs font-semibold text-maroon-dark bg-linen border border-gold/40 px-2 py-1 rounded-lg";
-
-                return `
-                    <div class="bg-white rounded-2xl shadow-2xs border border-stone-200/80 overflow-hidden flex flex-col justify-between transition hover:shadow-md">
-                        <div>
-                            <div class="relative aspect-square bg-linen cursor-pointer group" onclick="openZoomModal(${p.id})">
-                                <img 
-                                    src="${p.img}" 
-                                    alt="${p.name} - Shiv Collection Khempura Choraha Glass Factory Udaipur" 
-                                    class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                                    onerror="this.src='https://placehold.co/400x400/FAF7F2/4E1820?text=Shiv+Collection'"
-                                >
-                                <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-2xs ${p.badgeColor}">
-                                    ${p.badge}
-                                </span>
-                                <button 
-                                    type="button"
-                                    onclick="toggleSaveProduct(${p.id}, event)"
-                                    aria-label="Save item"
-                                    class="absolute top-2 right-2 bg-white/90 hover:bg-white text-sm w-7 h-7 rounded-full flex items-center justify-center shadow-2xs"
-                                >
-                                    ${saved ? '❤️' : '🤍'}
-                                </button>
-                                <span class="absolute bottom-2 right-2 bg-stone-900/70 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">
-                                    🔍 Details
-                                </span>
-                            </div>
-                            <div class="p-2.5 sm:p-3">
-                                <h3 class="text-xs sm:text-sm font-semibold text-stone-900 line-clamp-2 leading-snug mb-1">${p.name}</h3>
-                                <p class="text-[11px] text-stone-500 line-clamp-2 leading-tight mb-1.5">${p.desc}</p>
-                                <p class="text-[10px] text-stone-400 font-medium">Size: ${(p.sizes || ["Free Size"]).join(", ")}</p>
-                            </div>
-                        </div>
-
-                        <div class="px-2.5 pb-2.5 sm:px-3 sm:pb-3 pt-0 flex items-center justify-between gap-1.5">
-                            <span class="${priceClass}">${priceText}</span>
-                            ${qty === 0 ? `
-                                <button 
-                                    type="button"
-                                    onclick="addToCart(${p.id}, '${defaultSize}')"
-                                    class="shrink-0 bg-maroon hover:bg-maroon-dark text-gold-light text-xs font-medium px-3 py-1.5 rounded-xl transition active:scale-95"
-                                >
-                                    Add +
-                                </button>
-                            ` : `
-                                <button 
-                                    type="button"
-                                    onclick="openZoomModal(${p.id})"
-                                    class="shrink-0 bg-linen text-maroon-dark border border-gold/50 text-xs font-bold px-2.5 py-1.5 rounded-xl"
-                                >
-                                    In Bag (${qty})
-                                </button>
-                            `}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            }
-                        function syncDetailModalButtons(product) {
+                desc: "Trendy striped aesthetic shirt in cream,
+                            function syncDetailModalButtons(product) {
             const saveBtn = document.getElementById('zoomModalSaveBtn');
             if (saveBtn) {
                 saveBtn.innerText = isSaved(product.id) ? "❤️ Saved" : "🤍 Save";
@@ -726,7 +518,8 @@
             document.getElementById('zoomModalTitle').innerText = product.name;
             document.getElementById('zoomModalPrice').innerText = formatPrice(product.price);
             document.getElementById('zoomModalFabric').innerText = product.fabric || "Quality Collection";
-            document.getElementById('zoomModalDesc').innerText = product.desc;
+            document.getElementById('zoomModalDesc').
+                            document.getElementById('zoomModalDesc').innerText = product.desc;
 
             syncDetailModalButtons(product);
             renderDetailSizes(product);
@@ -771,6 +564,13 @@
             showToast(`Added "${product.name}" (${chosenSize})`);
             updateCartUI();
             renderProducts();
+        }
+
+        function updateCartItemSize(index, newSize) {
+            if (!cart[index]) return;
+            cart[index].size = newSize;
+            showToast(`Size updated to ${newSize}`);
+            renderCartModalItems();
         }
 
         function updateCartItemQty(index, change) {
@@ -842,35 +642,56 @@
             document.getElementById('modalTotalPrice').innerText = formatCartSummaryTotal(totals);
 
             container.innerHTML = cart.map((item, idx) => {
+                const sizes = (item.product.sizes && item.product.sizes.length) ? item.product.sizes : ["Free Size"];
                 const linePrice = typeof item.product.price === "number"
                     ? `₹${item.product.price * item.qty}`
                     : "Price on WhatsApp";
                 return `
-                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-stone-200/80">
-                        <div class="flex items-center gap-2.5">
-                            <img src="${item.product.img}" alt="${item.product.name}" class="w-12 h-12 rounded-lg object-cover">
-                            <div>
-                                <h4 class="text-xs font-semibold text-stone-900">${item.product.name}</h4>
-                                <p class="text-[11px] text-stone-500">Size: <span class="font-semibold text-stone-700">${item.size}</span></p>
-                                <p class="text-xs text-maroon-dark font-bold">${linePrice}</p>
+                    <div class="bg-white p-2.5 rounded-xl border border-stone-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="${item.product.img}" alt="${item.product.name}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <h4 class="text-xs font-semibold text-stone-900 truncate">${item.product.name}</h4>
+                                    <p class="text-[11px] text-stone-500">Selected Size: <span class="font-bold text-maroon-dark">${item.size}</span></p>
+                                    <p class="text-xs text-maroon-dark font-bold">${linePrice}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-linen rounded-lg border border-stone-200 shrink-0">
+                                <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-stone-700 font-bold text-xs">-</button>
+                                <span class="px-2 text-xs font-bold text-stone-900">${item.qty}</span>
+                                <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-stone-700 font-bold text-xs">+</button>
                             </div>
                         </div>
-                        <div class="flex items-center bg-linen rounded-lg border border-stone-200">
-                            <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-stone-700 font-bold text-xs">-</button>
-                            <span class="px-2 text-xs font-bold text-stone-900">${item.qty}</span>
-                            <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-stone-700 font-bold text-xs">+</button>
+                        <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-dashed border-stone-200">
+                            <span class="text-[11px] font-medium text-stone-600">Size:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${sizes.map(sz => `
+                                    <button 
+                                        type="button"
+                                        onclick="updateCartItemSize(${idx}, '${sz}')"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                                            sz === item.size 
+                                            ? 'bg-maroon text-gold-light border-maroon' 
+                                            : 'bg-cream text-stone-700 border-stone-300'
+                                        }"
+                                    >
+                                        ${sz}
+                                    </button>
+                                `).join('')}
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
-
-        function recordPastOrder(name, village, totals) {
+                function recordPastOrder(name, village, totals, channel = "WhatsApp") {
             const orderEntry = {
                 id: "SC-" + Date.now().toString().slice(-6),
                 date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
                 customer: name,
                 village: village,
+                channel: channel,
                 totalLabel: formatCartSummaryTotal(totals),
                 items: cart.map(item => ({
                     productId: item.product.id,
@@ -938,6 +759,11 @@
             }
         }
 
+        function openSavedProduct(productId) {
+            closeAccountModal();
+            openZoomModal(productId);
+        }
+
         function renderAccountModalBody() {
             const body = document.getElementById('accountModalBody');
             if (!body) return;
@@ -952,14 +778,18 @@
                     const defaultSize = (p.sizes && p.sizes[0]) || "Free Size";
                     return `
                         <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-stone-200/80">
-                            <div class="flex items-center gap-2.5 min-w-0" onclick="closeAccountModal(); openZoomModal(${p.id});">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer" onclick="openSavedProduct(${p.id})">
                                 <img src="${p.img}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0">
                                     <h4 class="text-xs font-semibold text-stone-900 truncate">${p.name}</h4>
+                                    <p class="text-[11px] text-stone-500 truncate">Tap to open & choose size</p>
                                     <p class="text-xs text-maroon-dark font-bold">${formatPrice(p.price)}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="openSavedProduct(${p.id})" class="bg-linen hover:bg-stone-200/70 text-maroon-dark border border-gold/40 text-[11px] font-semibold px-2 py-1.5 rounded-lg">
+                                    Open
+                                </button>
                                 <button type="button" onclick="addToCart(${p.id}, '${defaultSize}'); closeAccountModal();" class="bg-maroon text-gold-light text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">
                                     Add +
                                 </button>
@@ -970,18 +800,18 @@
                 }).join('');
             } else {
                 if (pastOrders.length === 0) {
-                    body.innerHTML = `<p class="text-center text-stone-500 text-xs py-8">Abhi tak koi order record nahi hai. Bag se WhatsApp order bhejne par yahan save ho jayega.</p>`;
+                    body.innerHTML = `<p class="text-center text-stone-500 text-xs py-8">Abhi tak koi order record nahi hai. Bag se order bhejne par yahan save ho jayega.</p>`;
                     return;
                 }
                 body.innerHTML = pastOrders.map(ord => `
                     <div class="bg-white p-3 rounded-xl border border-stone-200/80 space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-maroon-dark">#${ord.id}</span>
+                            <span class="font-bold text-maroon-dark">#${ord.id} • ${ord.channel || "WhatsApp"}</span>
                             <span class="text-stone-400">${ord.date}</span>
                         </div>
                         <div class="text-[11px] text-stone-600">
                             <p><span class="font-medium">Name:</span> ${ord.customer} • <span class="font-medium">Area:</span> ${ord.village}</p>
-                            <p class="mt-1 text-stone-800">${ord.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", ")}</p>
+                            <p class="mt-1 text-stone-800">${ord.items.map(i => `${i.name} [Size: ${i.size}] x${i.qty}`).join(", ")}</p>
                         </div>
                         <div class="flex items-center justify-between pt-1 border-t border-dashed border-stone-200">
                             <span class="text-xs font-bold text-maroon-dark">${ord.totalLabel}</span>
@@ -994,40 +824,79 @@
             }
         }
 
-        function sendWhatsAppOrder() {
+        function buildOrderMessageText(name, village, totals) {
+            let msg = `New Order - Shiv Collection (Khempura Choraha, Glass Factory, Udaipur)\n\n`;
+            msg += `Customer: ${name}\n`;
+            msg += `Gaon/Area: ${village}\n\n`;
+            msg += `Selected Items:\n`;
+
+            cart.forEach((item, idx) => {
+                const rateText = typeof item.product.price === "number"
+                    ? `₹${item.product.price} x ${item.qty} = ₹${item.product.price * item.qty}`
+                    : `Qty: ${item.qty} (Rate on WhatsApp/Email)`;
+                msg += `${idx + 1}. ${item.product.name} [Size: ${item.size}] - ${rateText}\n`;
+            });
+
+            msg += `\nEstimated Total: ${formatCartSummaryTotal(totals)}`;
+            return msg;
+        }
+
+        function validateAndGetOrderDetails() {
             const name = document.getElementById('custName').value.trim();
             const village = document.getElementById('custVillage').value.trim();
 
             if (!name || !village) {
                 showToast("Kripya apna Naam aur Gaon/Area likhein!");
-                return;
+                return null;
             }
 
             if (cart.length === 0) {
                 showToast("Bag khali hai!");
-                return;
+                return null;
             }
 
-            const totals = getCartTotals();
-            recordPastOrder(name, village, totals);
+            return { name, village, totals: getCartTotals() };
+        }
 
-            let msg = `*New Order - Shiv Collection (Khempura Choraha, Glass Factory, Udaipur)*\n\n`;
-            msg += `*Customer:* ${name}\n`;
-            msg += `*Gaon/Area:* ${village}\n\n`;
-            msg += `*Selected Items:*\n`;
+        function sendWhatsAppOrder() {
+            const details = validateAndGetOrderDetails();
+            if (!details) return;
 
-            cart.forEach((item, idx) => {
-                const rateText = typeof item.product.price === "number"
-                    ? `₹${item.product.price} x ${item.qty} = ₹${item.product.price * item.qty}`
-                    : `Qty: ${item.qty} (Rate on WhatsApp)`;
-                msg += `${idx + 1}. ${item.product.name} [Size: ${item.size}] - ${rateText}\n`;
-            });
-
-            msg += `\n*Estimated Total:* ${formatCartSummaryTotal(totals)}`;
-
+            recordPastOrder(details.name, details.village, details.totals, "WhatsApp");
+            const msg = buildOrderMessageText(details.name, details.village, details.totals);
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
             window.open(url, '_blank');
         }
+
+        function sendEmailOrder() {
+            const details = validateAndGetOrderDetails();
+            if (!details) return;
+
+            recordPastOrder(details.name, details.village, details.totals, "Email");
+            const subject = `New Order - Shiv Collection (${details.name})`;
+            const bodyText = buildOrderMessageText(details.name, details.village, details.totals);
+            const mailtoUrl = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        window.openZoomModal = openZoomModal;
+        window.closeZoomModal = closeZoomModal;
+        window.toggleImageZoom = toggleImageZoom;
+        window.toggleSaveProduct = toggleSaveProduct;
+        window.openAccountModal = openAccountModal;
+        window.closeAccountModal = closeAccountModal;
+        window.switchAccountTab = switchAccountTab;
+        window.openSavedProduct = openSavedProduct;
+        window.addToCart = addToCart;
+        window.updateCartItemSize = updateCartItemSize;
+        window.updateCartItemQty = updateCartItemQty;
+        window.openCartModal = openCartModal;
+        window.closeCartModal = closeCartModal;
+        window.sendWhatsAppOrder = sendWhatsAppOrder;
+        window.sendEmailOrder = sendEmailOrder;
+        window.selectCategory = selectCategory;
+        window.dismissFestivalBanner = dismissFestivalBanner;
+        window.reorderFromHistory = reorderFromHistory;
 
         function showToast(text) {
             const toast = document.getElementById('toast');
@@ -1061,7 +930,3 @@
     </script>
 </body>
 </html>
-
-
-
-                                
