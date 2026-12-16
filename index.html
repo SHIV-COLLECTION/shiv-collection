@@ -13,13 +13,13 @@
       --bg: #FAF7F2;
       --surface: #FFFFFF;
       --surface-soft: #F3ECE0;
-      --ink: #1E1A16;
-      --muted: #6E655B;
-      --gold: #A87C32;
-      --gold-soft: rgba(168, 124, 50, 0.14);
-      --border: rgba(30, 26, 22, 0.11);
+      --ink: #1C1814;
+      --muted: #5C5349;
+      --gold: #9A6F27;
+      --gold-soft: rgba(154, 111, 39, 0.14);
+      --border: rgba(28, 24, 20, 0.14);
       --danger: #B93829;
-      --ok: #1E7A46;
+      --ok: #1B7A43;
       --radius: 16px;
     }
 
@@ -32,7 +32,7 @@
       padding-bottom: 84px;
     }
 
-    /* 2.5s Cinematic Intro */
+    /* 2.5s Intro with logo.png */
     #intro {
       position: fixed;
       inset: 0;
@@ -42,23 +42,39 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
+      padding: 20px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 8vw, 3.3rem);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--gold);
+    .intro-logo-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1px solid rgba(154, 111, 39, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(28, 24, 20, 0.08);
       animation: zoomReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .intro-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .intro-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 7vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-align: center;
+    }
     .intro-sub {
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
+      text-align: center;
     }
     @keyframes zoomReveal {
       0% { opacity: 0; transform: scale(0.76); }
@@ -66,50 +82,76 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
-    /* Clean Customer Topbar */
+    /* Topbar - clean stack, zero overlap */
     header.topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 247, 242, 0.92);
+      background: rgba(250, 247, 242, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
     .brand-tap {
-      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
+      user-select: none;
+      flex: 1 1 auto;
+      min-width: 190px;
     }
-    .brand-title {
+    .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.28rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--ink);
-      line-height: 1;
+      line-height: 1.1;
     }
-    .brand-loc {
+    .brand-sub-text {
       font-size: 0.68rem;
       color: var(--muted);
+      line-height: 1.25;
       margin-top: 2px;
     }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--ink);
       border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
+      padding: 7px 11px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
     .icon-btn.primary {
       background: var(--gold);
@@ -117,24 +159,24 @@
       border-color: var(--gold);
     }
 
-    /* Festival & Category Bar */
-    .banner {
-      margin: 14px 16px 0;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #FFFFFF 0%, #F5EDE0 100%);
-      border: 1px solid rgba(168, 124, 50, 0.28);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    /* Search, Pills, Banner */
+    .wrap-shell { max-width: 1020px; margin: 0 auto; }
+    .search-box {
+      padding: 12px 14px 4px;
     }
-    .banner strong { display: block; font-size: 0.95rem; color: var(--ink); }
-    .banner span { font-size: 0.78rem; color: var(--muted); }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+    }
     .pill-row {
       display: flex;
       gap: 8px;
-      padding: 12px 16px 4px;
+      padding: 10px 14px 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -155,17 +197,29 @@
       color: #FFFFFF;
       border-color: var(--ink);
     }
+    .banner {
+      margin: 8px 14px 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4ECE0 100%);
+      border: 1px solid rgba(154, 111, 39, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .banner strong { display: block; font-size: 0.92rem; }
+    .banner span { font-size: 0.76rem; color: var(--muted); }
 
-    /* Catalog Grid */
+    /* Product Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      padding: 12px 16px 24px;
+      padding: 12px 14px 24px;
     }
     @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; margin: 0 auto; }
-      .banner, .pill-row, .admin-bar { max-width: 980px; margin-left: auto; margin-right: auto; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .card {
       background: var(--surface);
@@ -174,7 +228,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
     .thumb-wrap {
       position: relative;
@@ -183,31 +236,38 @@
       cursor: pointer;
       overflow: hidden;
     }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .sold-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(185, 56, 41, 0.92);
+      top: 8px;
+      left: 8px;
+      background: rgba(185, 56, 41, 0.94);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 6px;
-      letter-spacing: 0.04em;
+    }
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.86rem;
+      cursor: pointer;
     }
     .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .cat-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; }
-    .prod-name { font-size: 0.92rem; font-weight: 600; line-height: 1.25; margin: 0; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; }
-    .price { font-weight: 700; font-size: 0.98rem; color: var(--ink); }
-    .wa-mini {
-      background: #1B7A43;
+    .cat-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gold); font-weight: 700; }
+    .prod-name { font-size: 0.9rem; font-weight: 600; line-height: 1.25; margin: 0; cursor: pointer; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; gap: 6px; }
+    .price { font-weight: 700; font-size: 0.96rem; }
+    .bag-mini {
+      background: var(--ink);
       color: #FFFFFF;
       border: none;
       border-radius: 8px;
@@ -217,26 +277,19 @@
       cursor: pointer;
     }
 
-    /* Owner Bar (Only shown when unlocked with PIN 2613) */
+    /* Owner Panel */
     .admin-bar {
       display: none;
-      margin: 12px 16px 0;
+      margin: 10px 14px 4px;
       padding: 14px;
       border-radius: var(--radius);
       background: #FFFDF9;
       border: 1.5px solid var(--gold);
     }
     .admin-bar.show { display: block; }
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    @media (min-width: 640px) {
-      .admin-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    input, select {
+    .admin-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    @media (min-width: 640px) { .admin-grid { grid-template-columns: repeat(2, 1fr); } }
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -244,7 +297,7 @@
       background: #FFFFFF;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .owner-controls {
       display: flex;
@@ -266,16 +319,16 @@
     }
     .btn-sm.del { background: #FDECEA; color: var(--danger); border-color: rgba(185,56,41,0.25); }
 
-    /* Modal */
+    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(30, 26, 22, 0.45);
+      background: rgba(28, 24, 20, 0.52);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal-card {
@@ -283,13 +336,61 @@
       color: var(--ink);
       border-radius: 18px;
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 18px;
       border: 1px solid var(--border);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-head h3 { margin: 0; font-size: 1.05rem; }
-    .close-x { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--muted); }
+    .close-x { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--muted); }
+
+    /* Flipkart-style Zoom Box */
+    .zoom-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      touch-action: none;
+    }
+    .zoom-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      display: block;
+    }
+    .zoom-stage.zoomed img { transform: scale(2.15); }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(28, 24, 20, 0.78);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .thumbs-row { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+    .thumbs-row img {
+      width: 54px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .thumbs-row img.active { border-color: var(--gold); }
+
+    .review-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .review-item { padding: 8px 10px; border-radius: 10px; background: var(--surface-soft); margin-bottom: 8px; font-size: 0.8rem; }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -300,69 +401,156 @@
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.8rem;
-      z-index: 200;
+      z-index: 250;
       display: none;
     }
     .toast.show { display: block; }
   </style>
 </head>
-    <body>
+<body>
   <div id="intro">
+    <div class="intro-logo-box">
+      <img id="introLogo" src="logo.png" alt="Shiv Collection Logo" />
+    </div>
     <div class="intro-brand">SHIV COLLECTION</div>
     <div class="intro-sub">Khempura Choraha · Udaipur</div>
   </div>
 
   <header class="topbar">
     <div class="brand-tap" id="brandTap" title="Shiv Collection">
-      <div class="brand-title">SHIV COLLECTION</div>
-      <div class="brand-loc">Khempura Choraha, Glass Factory, Udaipur</div>
+      <div class="brand-logo-wrap">
+        <img id="headerLogo" src="logo.png" alt="Shiv Collection" />
+      </div>
+      <div>
+        <div class="brand-name-text">SHIV COLLECTION</div>
+        <div class="brand-sub-text">Khempura Choraha, Glass Factory, Udaipur</div>
+      </div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="installBtn">📲 App</button>
-      <button class="icon-btn primary" id="waTopBtn">WhatsApp</button>
+      <button class="icon-btn" id="wishOpenBtn">♡ <span id="wishCount">0</span></button>
+      <button class="icon-btn primary" id="bagOpenBtn">Bag (<span id="bagCount">0</span>)</button>
     </div>
   </header>
 
-  <section class="banner">
-    <div>
-      <strong>Light Luxury Festive & Daily Edit</strong>
-      <span>Direct WhatsApp Order · 9950615757</span>
+  <div class="wrap-shell">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Search Sarees, Shirts, Tops, Jeans, Pants, Shorts, Ethnic..." />
     </div>
-    <button class="icon-btn" id="shareBtn">Share Link</button>
-  </section>
 
-  <div class="pill-row" id="catRow">
-    <button class="pill active" data-cat="All">All</button>
-    <button class="pill" data-cat="Sarees">Sarees</button>
-    <button class="pill" data-cat="Shirts">Shirts</button>
-    <button class="pill" data-cat="Tops">Tops</button>
+    <div class="pill-row" id="catRow">
+      <button class="pill active" data-cat="All">All</button>
+      <button class="pill" data-cat="Sarees">Sarees</button>
+      <button class="pill" data-cat="Shirts">Shirts</button>
+      <button class="pill" data-cat="Tops">Tops</button>
+      <button class="pill" data-cat="Jeans">Jeans</button>
+      <button class="pill" data-cat="Pants">Pants</button>
+      <button class="pill" data-cat="Shorts">Shorts</button>
+      <button class="pill" data-cat="Ethnic">Ethnic</button>
+      <button class="pill" data-cat="Festive">Festive</button>
+    </div>
+
+    <section class="banner">
+      <div>
+        <strong>Light Luxury Storefront · Udaipur</strong>
+        <span>Order directly via WhatsApp or Email</span>
+      </div>
+      <button class="icon-btn" id="shareBtn">Share</button>
+    </section>
+
+    <!-- Owner Panel (Hidden until PIN 2613) -->
+    <section class="admin-bar" id="adminBar">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong>Owner Mode (PIN 2613)</strong>
+        <button class="btn-sm" id="lockAdminBtn">Lock</button>
+      </div>
+      <div class="admin-grid">
+        <input type="text" id="pName" placeholder="Product Name" />
+        <select id="pCat">
+          <option value="Sarees">Sarees</option>
+          <option value="Shirts">Shirts</option>
+          <option value="Tops">Tops</option>
+          <option value="Jeans">Jeans</option>
+          <option value="Pants">Pants</option>
+          <option value="Shorts">Shorts</option>
+          <option value="Ethnic">Ethnic</option>
+          <option value="Festive">Festive</option>
+        </select>
+        <input type="number" id="pPrice" placeholder="Price in Rs." />
+        <input type="text" id="pSizes" placeholder="Sizes (e.g. S, M, L, XL / Free Size)" />
+        <input type="text" id="pImgs" placeholder="Multiple Photo URLs (comma separated)" />
+        <input type="file" id="pFiles" accept="image/*" multiple />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="icon-btn primary" id="addProdBtn" style="flex:1;justify-content:center;">+ Add Product</button>
+        <button class="icon-btn" id="copyJsonBtn">Copy JSON</button>
+      </div>
+    </section>
+
+    <main class="grid" id="catalogGrid"></main>
   </div>
 
-  <!-- Owner Mode Panel (Hidden until PIN 2613 is entered) -->
-  <section class="admin-bar" id="adminBar">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <strong>Owner Mode Unlocked (PIN 2613)</strong>
-      <button class="btn-sm" id="lockAdminBtn">Lock</button>
-    </div>
-    <div class="admin-grid">
-      <input type="text" id="pName" placeholder="Product Name (e.g. Royal Chanderi Saree)" />
-      <select id="pCat">
-        <option value="Sarees">Sarees</option>
-        <option value="Shirts">Shirts</option>
-        <option value="Tops">Tops</option>
-      </select>
-      <input type="number" id="pPrice" placeholder="Price in Rs. (e.g. 1299)" />
-      <input type="text" id="pSizes" placeholder="Sizes (e.g. Free Size or M, L, XL)" />
-      <input type="text" id="pImg" placeholder="Photo URL (ya neeche se gallery chuno)" />
-      <input type="file" id="pFile" accept="image/*" />
-    </div>
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button class="icon-btn primary" id="addProdBtn" style="flex:1;justify-content:center;">+ Add Product</button>
-      <button class="icon-btn" id="copyJsonBtn">Copy JSON</button>
-    </div>
-  </section>
+  <!-- Product Detail + Zoom + Reviews Modal -->
+  <div class="modal-bg" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="dTitle">Product Details</h3>
+        <button class="close-x" data-close="detailModal">✕</button>
+      </div>
+      <div class="zoom-stage" id="zoomStage">
+        <img id="zoomImg" src="" alt="Product zoom" />
+        <span class="zoom-hint">Hover / Touch & Move to Zoom</span>
+      </div>
+      <div class="thumbs-row" id="dThumbs"></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div id="dMeta" style="font-size:0.78rem;color:var(--muted);"></div>
+          <div id="dPrice" style="font-size:1.1rem;font-weight:700;margin-top:2px;"></div>
+        </div>
+        <button class="icon-btn primary" id="dAddBagBtn">Add to Bag</button>
+      </div>
 
-  <main class="grid" id="catalogGrid"></main>
+      <div class="review-box">
+        <strong style="font-size:0.88rem;">Customer Reviews</strong>
+        <div id="dReviewList" style="margin-top:8px;"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <input type="text" id="revName" placeholder="Aapka naam" />
+          <input type="text" id="revText" placeholder="Review likhein (fit, fabric, quality...)" />
+          <button class="icon-btn" id="revSubmitBtn" style="justify-content:center;">Submit Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag & Order Routing Modal (No public phone/email shown) -->
+  <div class="modal-bg" id="bagModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Shopping Bag</h3>
+        <button class="close-x" data-close="bagModal">✕</button>
+      </div>
+      <div id="bagItems"></div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-weight:700;">
+        <span>Total</span>
+        <span id="bagTotal">₹0</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="icon-btn primary" id="orderWaBtn" style="flex:1;justify-content:center;">Order via WhatsApp</button>
+        <button class="icon-btn" id="orderMailBtn" style="flex:1;justify-content:center;">Order via Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-bg" id="wishModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Saved Wishlist</h3>
+        <button class="close-x" data-close="wishModal">✕</button>
+      </div>
+      <div id="wishItems"></div>
+    </div>
+  </div>
 
   <!-- PIN 2613 Modal -->
   <div class="modal-bg" id="pinModal">
@@ -381,11 +569,11 @@
   <div class="modal-bg" id="installModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Install Shiv Collection</h3>
+        <h3>Install Shiv Collection App</h3>
         <button class="close-x" data-close="installModal">✕</button>
       </div>
       <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;margin:0;">
-        Browser ke menu (<b>⋮</b> ya Share) mein jaakar <b>"Add to Home screen"</b> ya <b>"Install app"</b> dabayein — bina Play Store ke app ki tarah khulega.
+        Browser menu (<b>⋮</b> / Share) se <b>"Add to Home screen"</b> ya <b>"Install app"</b> dabayein aur app ki tarah use karein.
       </p>
     </div>
   </div>
@@ -393,45 +581,119 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const LOGO_PATH = "logo.png";
     const OWNER_PIN = "2613";
-    const WA_NUMBER = "919950615757";
-    const STORAGE_KEY = "shiv_collection_items_v1";
+    // Private order routing targets (kept out of visible UI)
+    const _WA_TARGET = "919950615757";
+    const _MAIL_TARGET = "shivcollection.udaipur@gmail.com";
 
-    // Optional Firebase Realtime Database REST URL (example: https://your-project-default-rtdb.firebaseio.com/products.json)
+    // Optional Firebase Realtime Database URL: https://your-project-default-rtdb.firebaseio.com/products.json
     const FIREBASE_DB_URL = "";
+
+    const ITEMS_KEY = "sc_items_v2";
+    const BAG_KEY = "sc_bag_v2";
+    const WISH_KEY = "sc_wish_v2";
+    const REV_KEY = "sc_reviews_v2";
+
+    const FALLBACK_MONOGRAM = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'>
+        <rect width='120' height='120' rx='24' fill='#FAF7F2'/>
+        <text x='60' y='72' text-anchor='middle' font-family='Georgia, serif' font-size='44' font-weight='700' fill='#9A6F27'>SC</text>
+      </svg>`
+    );
 
     const DEFAULT_ITEMS = [
       {
-        id: "sc-1",
+        id: "sc-101",
         name: "Champagne Tissue Silk Saree",
         category: "Sarees",
         price: 1650,
         sizes: "Free Size",
         soldOut: false,
-        img: "https://images.unsplash.com/photo-1610030469983-98e56b42c6b8?auto=format&fit=crop&w=600&q=80"
+        imgs: [
+          "https://images.unsplash.com/photo-1610030469983-98e56b42c6b8?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80"
+        ]
       },
       {
-        id: "sc-2",
+        id: "sc-102",
         name: "Crisp Oxford Cotton Shirt",
         category: "Shirts",
         price: 899,
-        sizes: "M, L, XL",
+        sizes: "S, M, L, XL",
         soldOut: false,
-        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
+        imgs: [
+          "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"
+        ]
       },
       {
-        id: "sc-3",
-        name: "Ivory Pleated Boutique Top",
-        category: "Tops",
-        price: 749,
-        sizes: "S, M, L",
+        id: "sc-103",
+        name: "High-Rise Relaxed Jeans",
+        category: "Jeans",
+        price: 1199,
+        sizes: "28, 30, 32, 34",
         soldOut: false,
-        img: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=600&q=80"
+        imgs: [
+          "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"
+        ]
+      },
+      {
+        id: "sc-104",
+        name: "Tailored Linen Trouser Pant",
+        category: "Pants",
+        price: 1099,
+        sizes: "S, M, L, XL",
+        soldOut: false,
+        imgs: [
+          "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"
+        ]
+      },
+      {
+        id: "sc-105",
+        name: "Everyday Cotton Shorts",
+        category: "Shorts",
+        price: 599,
+        sizes: "S, M, L, XL",
+        soldOut: false,
+        imgs: [
+          "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80"
+        ]
       }
     ];
 
-    let items = loadLocalItems();
+    function wireLogo(imgEl) {
+      imgEl.src = LOGO_PATH;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_MONOGRAM;
+      };
+    }
+    wireLogo(document.getElementById("introLogo"));
+    wireLogo(document.getElementById("headerLogo"));
+
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function writeJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let items = readJson(ITEMS_KEY, DEFAULT_ITEMS);
+    if (!Array.isArray(items) || !items.length) items = DEFAULT_ITEMS.slice();
+    let bag = readJson(BAG_KEY, []);
+    let wish = readJson(WISH_KEY, []);
+    let reviewsMap = readJson(REV_KEY, {
+      "sc-101": [{ name: "Pooja", text: "Fabric aur zari border dono bahut achhe hain." }]
+    });
+
     let activeCat = "All";
+    let searchQuery = "";
+    let activeDetailId = null;
     let isOwner = false;
     let tapCount = 0;
     let tapTimer = null;
@@ -444,20 +706,14 @@
       window._tTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    function loadLocalItems() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-      } catch (e) {}
-      return DEFAULT_ITEMS.slice();
+    function updateBadges() {
+      document.getElementById("bagCount").textContent = bag.length;
+      document.getElementById("wishCount").textContent = wish.length;
     }
 
-    async function saveAndSyncItems(nextItems) {
-      items = nextItems;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+    async function saveItems(next) {
+      items = next;
+      writeJson(ITEMS_KEY, items);
       renderCatalog();
       if (FIREBASE_DB_URL) {
         try {
@@ -467,12 +723,12 @@
             body: JSON.stringify(items)
           });
         } catch (e) {
-          showToast("Local saved; cloud sync check karein");
+          showToast("Saved locally; cloud sync check karein");
         }
       }
     }
 
-    async function fetchCloudIfConfigured() {
+    async function syncFromCloud() {
       if (!FIREBASE_DB_URL) return;
       try {
         const res = await fetch(FIREBASE_DB_URL);
@@ -480,71 +736,226 @@
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
           items = data;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          writeJson(ITEMS_KEY, items);
           renderCatalog();
         }
       } catch (e) {}
     }
 
-    function orderOnWhatsApp(item) {
-      const text =
-        `Namaste Shiv Collection (Khempura Choraha, Udaipur),\n` +
-        `Mujhe yeh order karna hai:\n\n` +
-        `• Item: ${item.name} (${item.category})\n` +
-        `• Size: ${item.sizes || "Standard"}\n` +
-        `• Price: Rs. ${item.price}\n` +
-        `• Status: ${item.soldOut ? "Check Availability" : "Available"}`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
-    }
-
     function renderCatalog() {
       const grid = document.getElementById("catalogGrid");
-      const filtered = activeCat === "All" ? items : items.filter(i => i.category === activeCat);
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;">Is category mein abhi koi item nahi hai.</p>`;
+      const list = items.filter(i => {
+        const catOk = activeCat === "All" || i.category === activeCat;
+        const qOk = !searchQuery ||
+          i.name.toLowerCase().includes(searchQuery) ||
+          i.category.toLowerCase().includes(searchQuery);
+        return catOk && qOk;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;">Koi item match nahi hua.</p>`;
         return;
       }
-      grid.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div class="thumb-wrap">
-            <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='${DEFAULT_ITEMS[0].img}'" />
-            ${item.soldOut ? `<span class="sold-badge">SOLD OUT</span>` : ""}
-          </div>
-          <div class="card-body">
-            <span class="cat-tag">${item.category} · ${item.sizes || "Free"}</span>
-            <h3 class="prod-name">${item.name}</h3>
-            <div class="price-row">
-              <span class="price">₹${Number(item.price).toLocaleString("en-IN")}</span>
-              <button class="wa-mini" onclick="window.__orderItem('${item.id}')">Order</button>
+
+      grid.innerHTML = list.map(item => {
+        const cover = (item.imgs && item.imgs[0]) || DEFAULT_ITEMS[0].imgs[0];
+        const wished = wish.includes(item.id);
+        return `
+          <article class="card">
+            <div class="thumb-wrap" onclick="window.__openDetail('${item.id}')">
+              <img src="${cover}" alt="${item.name}" loading="lazy" />
+              ${item.soldOut ? `<span class="sold-badge">SOLD OUT</span>` : ""}
+              <button class="wish-btn" onclick="event.stopPropagation();window.__toggleWish('${item.id}')">${wished ? "♥" : "♡"}</button>
             </div>
-            ${isOwner ? `
-              <div class="owner-controls">
-                <button class="btn-sm" onclick="window.__toggleSold('${item.id}')">${item.soldOut ? "In Stock" : "Sold Out"}</button>
-                <button class="btn-sm del" onclick="window.__delItem('${item.id}')">Delete</button>
+            <div class="card-body">
+              <span class="cat-tag">${item.category} · ${item.sizes || "Free"}</span>
+              <h3 class="prod-name" onclick="window.__openDetail('${item.id}')">${item.name}</h3>
+              <div class="price-row">
+                <span class="price">₹${Number(item.price).toLocaleString("en-IN")}</span>
+                <button class="bag-mini" onclick="window.__addToBag('${item.id}')">+ Bag</button>
               </div>
-            ` : ""}
-          </div>
-        </article>
+              ${isOwner ? `
+                <div class="owner-controls">
+                  <button class="btn-sm" onclick="window.__toggleSold('${item.id}')">${item.soldOut ? "In Stock" : "Sold Out"}</button>
+                  <button class="btn-sm del" onclick="window.__delItem('${item.id}')">Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+      updateBadges();
+    }
+
+    // Flipkart-style magnifier zoom
+    const zoomStage = document.getElementById("zoomStage");
+    const zoomImg = document.getElementById("zoomImg");
+    function setZoomOrigin(clientX, clientY) {
+      const rect = zoomStage.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+      zoomImg.style.transformOrigin = `${x}% ${y}%`;
+    }
+    zoomStage.addEventListener("mouseenter", () => zoomStage.classList.add("zoomed"));
+    zoomStage.addEventListener("mouseleave", () => {
+      zoomStage.classList.remove("zoomed");
+      zoomImg.style.transformOrigin = "center center";
+    });
+    zoomStage.addEventListener("mousemove", (e) => setZoomOrigin(e.clientX, e.clientY));
+    zoomStage.addEventListener("touchstart", (e) => {
+      zoomStage.classList.add("zoomed");
+      if (e.touches[0]) setZoomOrigin(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    zoomStage.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) setZoomOrigin(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    zoomStage.addEventListener("touchend", () => {
+      zoomStage.classList.remove("zoomed");
+      zoomImg.style.transformOrigin = "center center";
+    });
+
+    function renderReviews(prodId) {
+      const revs = reviewsMap[prodId] || [];
+      const box = document.getElementById("dReviewList");
+      if (!revs.length) {
+        box.innerHTML = `<div style="font-size:0.78rem;color:var(--muted);">Abhi koi review nahi hai. Pehla review likhein!</div>`;
+        return;
+      }
+      box.innerHTML = revs.map(r => `
+        <div class="review-item"><b>${r.name}:</b> ${r.text}</div>
       `).join("");
     }
 
-    window.__orderItem = (id) => {
-      const found = items.find(i => i.id === id);
-      if (found) orderOnWhatsApp(found);
-    };
-    window.__toggleSold = (id) => {
-      const next = items.map(i => i.id === id ? { ...i, soldOut: !i.soldOut } : i);
-      saveAndSyncItems(next);
-      showToast("Stock status updated");
-    };
-    window.__delItem = (id) => {
-      const next = items.filter(i => i.id !== id);
-      saveAndSyncItems(next);
-      showToast("Item removed");
+    window.__openDetail = (id) => {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      activeDetailId = id;
+      const imgs = (item.imgs && item.imgs.length) ? item.imgs : [DEFAULT_ITEMS[0].imgs[0]];
+      document.getElementById("dTitle").textContent = item.name;
+      document.getElementById("dMeta").textContent = `${item.category} · Sizes: ${item.sizes || "Free Size"}`;
+      document.getElementById("dPrice").textContent = `₹${Number(item.price).toLocaleString("en-IN")}`;
+      zoomImg.src = imgs[0];
+
+      const thumbs = document.getElementById("dThumbs");
+      thumbs.innerHTML = imgs.map((src, idx) => `
+        <img src="${src}" class="${idx === 0 ? "active" : ""}" onclick="window.__pickThumb('${src}', this)" />
+      `).join("");
+
+      renderReviews(id);
+      document.getElementById("detailModal").classList.add("open");
     };
 
+    window.__pickThumb = (src, el) => {
+      zoomImg.src = src;
+      document.querySelectorAll("#dThumbs img").forEach(i => i.classList.remove("active"));
+      el.classList.add("active");
+    };
+
+    document.getElementById("dAddBagBtn").addEventListener("click", () => {
+      if (!activeDetailId) return;
+      window.__addToBag(activeDetailId);
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("revSubmitBtn").addEventListener("click", () => {
+      if (!activeDetailId) return;
+      const name = document.getElementById("revName").value.trim() || "Customer";
+      const text = document.getElementById("revText").value.trim();
+      if (!text) return showToast("Review likhein");
+      const current = reviewsMap[activeDetailId] || [];
+      reviewsMap[activeDetailId] = [{ name, text }, ...current];
+      writeJson(REV_KEY, reviewsMap);
+      document.getElementById("revText").value = "";
+      renderReviews(activeDetailId);
+      showToast("Review added");
+    });
+
+    window.__addToBag = (id) => {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      bag.push(item);
+      writeJson(BAG_KEY, bag);
+      updateBadges();
+      showToast("Added to Bag");
+    };
+
+    window.__toggleWish = (id) => {
+      if (wish.includes(id)) wish = wish.filter(x => x !== id);
+      else wish.push(id);
+      writeJson(WISH_KEY, wish);
+      renderCatalog();
+    };
+
+    window.__toggleSold = (id) => {
+      saveItems(items.map(i => i.id === id ? { ...i, soldOut: !i.soldOut } : i));
+      showToast("Stock updated");
+    };
+
+    window.__delItem = (id) => {
+      saveItems(items.filter(i => i.id !== id));
+      showToast("Deleted");
+    };
+
+    function renderBag() {
+      const box = document.getElementById("bagItems");
+      if (!bag.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">Bag khali hai.</p>`;
+        document.getElementById("bagTotal").textContent = "₹0";
+        return;
+      }
+      box.innerHTML = bag.map((it, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+          <div><b>${it.name}</b> <span style="color:var(--muted);">(${it.category})</span></div>
+          <div>₹${Number(it.price).toLocaleString("en-IN")} <button class="close-x" onclick="window.__rmBag(${idx})">✕</button></div>
+        </div>
+      `).join("");
+      const total = bag.reduce((s, x) => s + Number(x.price || 0), 0);
+      document.getElementById("bagTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    window.__rmBag = (idx) => {
+      bag.splice(idx, 1);
+      writeJson(BAG_KEY, bag);
+      renderBag();
+      updateBadges();
+    };
+
+    function buildOrderMessage() {
+      if (!bag.length) return "Namaste Shiv Collection (Udaipur), mujhe order karna hai.";
+      const lines = bag.map((b, i) => `${i + 1}. ${b.name} (${b.category}, ${b.sizes || "Free"}) - ₹${b.price}`);
+      const total = bag.reduce((s, x) => s + Number(x.price || 0), 0);
+      return `Namaste Shiv Collection (Khempura Choraha, Udaipur),\nOrder List:\n${lines.join("\n")}\nTotal: ₹${total}`;
+    }
+
+    document.getElementById("bagOpenBtn").addEventListener("click", () => {
+      renderBag();
+      document.getElementById("bagModal").classList.add("open");
+    });
+
+    document.getElementById("orderWaBtn").addEventListener("click", () => {
+      window.open(`https://wa.me/${_WA_TARGET}?text=${encodeURIComponent(buildOrderMessage())}`, "_blank");
+    });
+
+    document.getElementById("orderMailBtn").addEventListener("click", () => {
+      const subject = encodeURIComponent("New Order — Shiv Collection (Udaipur)");
+      const body = encodeURIComponent(buildOrderMessage());
+      window.location.href = `mailto:${_MAIL_TARGET}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("wishOpenBtn").addEventListener("click", () => {
+      const list = items.filter(i => wish.includes(i.id));
+      const box = document.getElementById("wishItems");
+      box.innerHTML = list.length ? list.map(w => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+          <span><b>${w.name}</b> · ₹${w.price}</span>
+          <button class="bag-mini" onclick="window.__addToBag('${w.id}')">+ Bag</button>
+        </div>
+      `).join("") : `<p style="color:var(--muted);font-size:0.84rem;">Koi saved item nahi hai.</p>`;
+      document.getElementById("wishModal").classList.add("open");
+    });
+
     // Secret 5-tap logo or ?admin=1
-    function openPinPrompt() {
+    function openPin() {
       document.getElementById("pinInput").value = "";
       document.getElementById("pinModal").classList.add("open");
       setTimeout(() => document.getElementById("pinInput").focus(), 80);
@@ -556,24 +967,20 @@
       tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
       if (tapCount >= 5) {
         tapCount = 0;
-        if (isOwner) {
-          document.getElementById("adminBar").classList.toggle("show");
-        } else {
-          openPinPrompt();
-        }
+        if (isOwner) document.getElementById("adminBar").classList.toggle("show");
+        else openPin();
       }
     });
 
     document.getElementById("pinSubmitBtn").addEventListener("click", () => {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === OWNER_PIN) {
+      if (document.getElementById("pinInput").value.trim() === OWNER_PIN) {
         isOwner = true;
         document.getElementById("pinModal").classList.remove("open");
         document.getElementById("adminBar").classList.add("show");
         renderCatalog();
         showToast("Owner Mode unlocked");
       } else {
-        showToast("Wrong PIN");
+        showToast("Invalid PIN");
       }
     });
 
@@ -581,15 +988,14 @@
       isOwner = false;
       document.getElementById("adminBar").classList.remove("show");
       renderCatalog();
-      showToast("Locked");
     });
 
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    function fileToUrl(file) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
       });
     }
 
@@ -598,56 +1004,49 @@
       const category = document.getElementById("pCat").value;
       const price = Number(document.getElementById("pPrice").value);
       const sizes = document.getElementById("pSizes").value.trim() || "Free Size";
-      let img = document.getElementById("pImg").value.trim();
-      const fileInput = document.getElementById("pFile");
+      const urlList = document.getElementById("pImgs").value.split(",").map(s => s.trim()).filter(Boolean);
+      const files = Array.from(document.getElementById("pFiles").files || []);
 
-      if (!name || !price) {
-        showToast("Naam aur price zaroor daalein");
-        return;
-      }
-      if (fileInput.files && fileInput.files[0]) {
-        img = await readFileAsDataUrl(fileInput.files[0]);
-      }
-      if (!img) img = DEFAULT_ITEMS[0].img;
+      if (!name || !price) return showToast("Naam aur price daalein");
 
-      const newItem = {
+      const fileUrls = await Promise.all(files.map(fileToUrl));
+      const imgs = [...urlList, ...fileUrls];
+      if (!imgs.length) imgs.push(DEFAULT_ITEMS[0].imgs[0]);
+
+      const next = [{
         id: "sc-" + Date.now(),
-        name,
-        category,
-        price,
-        sizes,
+        name, category, price, sizes,
         soldOut: false,
-        img
-      };
+        imgs
+      }, ...items];
 
-      await saveAndSyncItems([newItem, ...items]);
+      await saveItems(next);
       document.getElementById("pName").value = "";
       document.getElementById("pPrice").value = "";
-      document.getElementById("pImg").value = "";
-      fileInput.value = "";
+      document.getElementById("pImgs").value = "";
+      document.getElementById("pFiles").value = "";
       showToast("Product added");
     });
 
     document.getElementById("copyJsonBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(JSON.stringify(items, null, 2));
-        showToast("Catalog JSON copied");
-      } catch (e) {
-        showToast("Copy failed");
-      }
+        showToast("JSON copied");
+      } catch (e) { showToast("Copy failed"); }
     });
 
     document.getElementById("catRow").addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill");
-      if (!btn) return;
+      const pill = e.target.closest(".pill");
+      if (!pill) return;
       document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
+      pill.classList.add("active");
+      activeCat = pill.dataset.cat;
       renderCatalog();
     });
 
-    document.getElementById("waTopBtn").addEventListener("click", () => {
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Namaste Shiv Collection (Udaipur), mujhe collection ki jaankari chahiye.")}`, "_blank");
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderCatalog();
     });
 
     document.getElementById("installBtn").addEventListener("click", () => {
@@ -668,17 +1067,11 @@
       });
     });
 
-    setTimeout(() => {
-      document.getElementById("intro").classList.add("hide");
-    }, 2400);
-
-    if (new URLSearchParams(window.location.search).get("admin") === "1") {
-      openPinPrompt();
-    }
+    setTimeout(() => document.getElementById("intro").classList.add("hide"), 2400);
+    if (new URLSearchParams(window.location.search).get("admin") === "1") openPin();
 
     renderCatalog();
-    fetchCloudIfConfigured();
+    syncFromCloud();
   </script>
 </body>
-    </html>
-    
+</html>
